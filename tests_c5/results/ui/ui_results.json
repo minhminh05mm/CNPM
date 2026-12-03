@@ -1,0 +1,248 @@
+{
+  "measured_at": "2026-12-03 17:02:15",
+  "browsers": {
+    "chrome": "158.0.8127.91",
+    "msedge": "158.0.4370.45"
+  },
+  "playwright": "sync_api, headless",
+  "results": [
+    {
+      "check": "TC46_tra_lich_thieu_tieu_chi_rong_loi_tai",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:38",
+      "observed": "thiếu tiêu chí/rỗng/lỗi tải hiển thị đúng thông báo; lọc theo phim: 2 suất",
+      "screenshot": "chrome-desktop_TC46_tra_lich_thieu_tieu_chi_rong_loi_tai.png"
+    },
+    {
+      "check": "TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:40",
+      "observed": "chú giải chữ: Trống / Đang giữ / Đã bán; ghế A1 aria-label 'A1 · Trống'; 10 hàng ghế; suất: Zootopia 2 · Phòng Chiếu 01 · 10:00 4/12/26; ghế chọn: A1, A2; hạn chung 10 phút",
+      "screenshot": "chrome-desktop_TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan.png"
+    },
+    {
+      "check": "TC48_giu_ca_don_va_dong_bo_sang_phien_quay",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:40",
+      "observed": "phiên quầy thấy A1,A2 'Đang giữ' sau 884 ms (gồm vẽ giao diện); đơn: Hạn giữ còn 600 giây",
+      "screenshot": "chrome-desktop_TC48_giu_ca_don_va_dong_bo_sang_phien_quay.png"
+    },
+    {
+      "check": "TC49_tranh_ghe_409_tai_lai_so_do",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:42",
+      "observed": "thu ngân giữ A3 sau khi khách khác vừa giữ: báo lỗi, tải lại sơ đồ, không tạo đơn",
+      "screenshot": "chrome-desktop_TC49_tranh_ghe_409_tai_lai_so_do.png"
+    },
+    {
+      "check": "TC50_mat_phan_hoi_thanh_toan_can_kiem_tra",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:42",
+      "observed": "khi mất phản hồi: 'Cần kiểm tra. Dùng Tra trạng thái đơn để đối chiếu.'; sau Tra trạng thái đơn: Đã phát vé, 2 vé",
+      "screenshot": "chrome-desktop_TC50_mat_phan_hoi_thanh_toan_can_kiem_tra.png"
+    },
+    {
+      "check": "TC51_tra_ve_loi_in_va_in_lai",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:42",
+      "observed": "vé TKT-12C5D48B28FB4DE9AB92EBAFF151C889: lỗi in giữ nguyên vé; in lại -> Đã in lại TKT-12C5D48B28FB4DE9AB92EBAFF151C889 · Số lần in lại: 1",
+      "screenshot": "chrome-desktop_TC51_tra_ve_loi_in_va_in_lai.png"
+    },
+    {
+      "check": "TC52_tu_choi_thanh_toan_giu_han",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:43",
+      "observed": "bị từ chối; expires_at giữ nguyên (1796292703340); nút xác nhận vẫn dùng được để thử lại",
+      "screenshot": "chrome-desktop_TC52_tu_choi_thanh_toan_giu_han.png"
+    },
+    {
+      "check": "TC55_quan_tri_phim_tren_giao_dien",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:44",
+      "observed": "Đã lưu bản ghi #21. 'Phim giao diện C5 chrome' 95 phút, Đang niêm yết; thời lượng 0 bị chặn ở biểu mẫu",
+      "screenshot": "chrome-desktop_TC55_quan_tri_phim_tren_giao_dien.png"
+    },
+    {
+      "check": "TC57_hoan_ve_tren_giao_dien",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:45",
+      "observed": "vé TKT-A7C5580C8E7347A9B0F21F29104DC5AD: Đã hoàn 90.000 ₫ · Phiếu REF-2E739D0D90ED433CBF2670979CD37EFD; danh sách vé ghi 'Đã hoàn'",
+      "screenshot": "chrome-desktop_TC57_hoan_ve_tren_giao_dien.png"
+    },
+    {
+      "check": "TC58_doi_ve_mat_phan_hoi_thu_lai",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:45",
+      "observed": "vé TKT-8400F9D705EB45E28825C1C83AC69618: mất phản hồi -> 'Chưa nhận được kết quả. Dùng Thử lại yêu cầu để tra lại cùng thao tác.'; Thử lại yêu cầu -> 'Đã đổi sang vé TKT-B8ED0FC1219245E4B3DB8BA9858DD909 · Giá mới 110.000 ₫'",
+      "screenshot": "chrome-desktop_TC58_doi_ve_mat_phan_hoi_thu_lai.png"
+    },
+    {
+      "check": "TC61_lich_su_hoan_doi_cho_quan_ly",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:47",
+      "observed": "lịch sử có hoàn và đổi của demo_customer; ví dụ: Hoàn vé · TKT-A7C5580C8E7347A9B0F21F29104DC5AD 17:01 3/12/26 · demo_customer · Hoàn tất · Kiểm thử giao diện hoàn vé · REF-2E739D0D90ED433CBF2670979CD37EFD · 90.000 ₫",
+      "screenshot": "chrome-desktop_TC61_lich_su_hoan_doi_cho_quan_ly.png"
+    },
+    {
+      "check": "TC59_bao_cao_tren_giao_dien",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:47",
+      "observed": "theo phim: 20 dòng, Tổng 3680 2 200.000 ₫ 0,05%; phạm vi rỗng: Tổng 0 0 0 ₫ 0%",
+      "screenshot": "chrome-desktop_TC59_bao_cao_tren_giao_dien.png"
+    },
+    {
+      "check": "TC62_trang_quan_tri_tu_choi_sai_vai_tro",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "17:01:49",
+      "observed": "thu ngân mở /catalog -> 403, /reports -> 403, /changes -> 403",
+      "screenshot": "chrome-desktop_TC62_trang_quan_tri_tu_choi_sai_vai_tro.png"
+    },
+    {
+      "check": "TC46_tra_lich_thieu_tieu_chi_rong_loi_tai",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:01:51",
+      "observed": "thiếu tiêu chí/rỗng/lỗi tải hiển thị đúng thông báo; lọc theo phim: 2 suất",
+      "screenshot": "msedge-desktop_TC46_tra_lich_thieu_tieu_chi_rong_loi_tai.png"
+    },
+    {
+      "check": "TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:01:55",
+      "observed": "chú giải chữ: Trống / Đang giữ / Đã bán; ghế B1 aria-label 'B1 · Trống'; 10 hàng ghế; suất: Zootopia 2 · Phòng Chiếu 01 · 10:00 4/12/26; ghế chọn: B1, B2; hạn chung 10 phút",
+      "screenshot": "msedge-desktop_TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan.png"
+    },
+    {
+      "check": "TC48_giu_ca_don_va_dong_bo_sang_phien_quay",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:01:56",
+      "observed": "phiên quầy thấy B1,B2 'Đang giữ' sau 914 ms (gồm vẽ giao diện); đơn: Hạn giữ còn 600 giây",
+      "screenshot": "msedge-desktop_TC48_giu_ca_don_va_dong_bo_sang_phien_quay.png"
+    },
+    {
+      "check": "TC49_tranh_ghe_409_tai_lai_so_do",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:01:57",
+      "observed": "thu ngân giữ B3 sau khi khách khác vừa giữ: báo lỗi, tải lại sơ đồ, không tạo đơn",
+      "screenshot": "msedge-desktop_TC49_tranh_ghe_409_tai_lai_so_do.png"
+    },
+    {
+      "check": "TC50_mat_phan_hoi_thanh_toan_can_kiem_tra",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:01:57",
+      "observed": "khi mất phản hồi: 'Cần kiểm tra. Dùng Tra trạng thái đơn để đối chiếu.'; sau Tra trạng thái đơn: Đã phát vé, 2 vé",
+      "screenshot": "msedge-desktop_TC50_mat_phan_hoi_thanh_toan_can_kiem_tra.png"
+    },
+    {
+      "check": "TC51_tra_ve_loi_in_va_in_lai",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:01:57",
+      "observed": "vé TKT-B6612C1C4123480FB47F37238ACE38D0: lỗi in giữ nguyên vé; in lại -> Đã in lại TKT-B6612C1C4123480FB47F37238ACE38D0 · Số lần in lại: 1",
+      "screenshot": "msedge-desktop_TC51_tra_ve_loi_in_va_in_lai.png"
+    },
+    {
+      "check": "TC52_tu_choi_thanh_toan_giu_han",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:01:58",
+      "observed": "bị từ chối; expires_at giữ nguyên (1796292718499); nút xác nhận vẫn dùng được để thử lại",
+      "screenshot": "msedge-desktop_TC52_tu_choi_thanh_toan_giu_han.png"
+    },
+    {
+      "check": "TC55_quan_tri_phim_tren_giao_dien",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:01:59",
+      "observed": "Đã lưu bản ghi #22. 'Phim giao diện C5 msedge' 95 phút, Đang niêm yết; thời lượng 0 bị chặn ở biểu mẫu",
+      "screenshot": "msedge-desktop_TC55_quan_tri_phim_tren_giao_dien.png"
+    },
+    {
+      "check": "TC57_hoan_ve_tren_giao_dien",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:02:01",
+      "observed": "vé TKT-0F8E54A5CDC2462C8EC25B9A2013AB5D: Đã hoàn 90.000 ₫ · Phiếu REF-B4814CFB0F9C41258F0FC5F33E3468E1; danh sách vé ghi 'Đã hoàn'",
+      "screenshot": "msedge-desktop_TC57_hoan_ve_tren_giao_dien.png"
+    },
+    {
+      "check": "TC58_doi_ve_mat_phan_hoi_thu_lai",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:02:02",
+      "observed": "vé TKT-4C5FA90603E14320B41AF14FA5C88BFD: mất phản hồi -> 'Chưa nhận được kết quả. Dùng Thử lại yêu cầu để tra lại cùng thao tác.'; Thử lại yêu cầu -> 'Đã đổi sang vé TKT-60B50FB6ED904FB7A731300B8E0D6DCA · Giá mới 110.000 ₫'",
+      "screenshot": "msedge-desktop_TC58_doi_ve_mat_phan_hoi_thu_lai.png"
+    },
+    {
+      "check": "TC61_lich_su_hoan_doi_cho_quan_ly",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:02:03",
+      "observed": "lịch sử có hoàn và đổi của demo_customer; ví dụ: Hoàn vé · TKT-0F8E54A5CDC2462C8EC25B9A2013AB5D 17:02 3/12/26 · demo_customer · Hoàn tất · Kiểm thử giao diện hoàn vé · REF-B4814CFB0F9C41258F0FC5F33E3468E1 · 90.000 ₫",
+      "screenshot": "msedge-desktop_TC61_lich_su_hoan_doi_cho_quan_ly.png"
+    },
+    {
+      "check": "TC59_bao_cao_tren_giao_dien",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:02:04",
+      "observed": "theo phim: 20 dòng, Tổng 3680 4 400.000 ₫ 0,11%; phạm vi rỗng: Tổng 0 0 0 ₫ 0%",
+      "screenshot": "msedge-desktop_TC59_bao_cao_tren_giao_dien.png"
+    },
+    {
+      "check": "TC62_trang_quan_tri_tu_choi_sai_vai_tro",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "17:02:05",
+      "observed": "thu ngân mở /catalog -> 403, /reports -> 403, /changes -> 403",
+      "screenshot": "msedge-desktop_TC62_trang_quan_tri_tu_choi_sai_vai_tro.png"
+    },
+    {
+      "check": "TC53_mua_ve_tren_khung_dien_thoai",
+      "browser": "chrome-mobile390x844",
+      "status": "PASS",
+      "started": "17:02:07",
+      "observed": "tra lịch, chọn ghế, giữ và xác nhận đạt; hoàn vé vừa mua trên trang Hoàn và đổi vé đạt; không tràn ngang ở 390 px trên cả hai trang",
+      "screenshot": "chrome-mobile390x844_TC53_mua_ve_tren_khung_dien_thoai.png"
+    }
+  ],
+  "display_timing": {
+    "search": {
+      "n": 20,
+      "mean_ms": 106.8,
+      "p95_ms": 154.0,
+      "max_ms": 155.6,
+      "within_3s_pct": 100.0
+    },
+    "seat_map": {
+      "n": 20,
+      "mean_ms": 109.6,
+      "p95_ms": 168.2,
+      "max_ms": 171.5,
+      "within_3s_pct": 100.0
+    }
+  },
+  "chrome_ui_sync_ms": {
+    "held": 884
+  },
+  "msedge_ui_sync_ms": {
+    "held": 914
+  }
+}

@@ -1,0 +1,94 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.8, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Lenovo\AppData\Local\Temp\claude\18f9c6378651519e\32e54842-d6f6-4448-b265-60e8d82b6789\scratchpad\venv\Scripts\python.exe
+rootdir: d:\CNPM
+collecting ... collected 36 items
+
+tests/test_complete_workflow.py::test_restricted_operations_and_pages[/api/catalog] PASSED [  2%]
+tests/test_complete_workflow.py::test_restricted_operations_and_pages[/api/reports] PASSED [  5%]
+tests/test_complete_workflow.py::test_restricted_operations_and_pages[/api/ticket-actions/history] PASSED [  8%]
+tests/test_complete_workflow.py::test_catalog_edits_apply_to_new_show_snapshots PASSED [ 11%]
+tests/test_complete_workflow.py::test_admin_cannot_disable_last_admin_and_never_returns_hashes PASSED [ 13%]
+tests/test_complete_workflow.py::test_refund_checks_cutoff_identity_and_print_or_check_in PASSED [ 16%]
+tests/test_complete_workflow.py::test_exchange_retains_old_ticket_until_replacement_and_reports_new_price PASSED [ 19%]
+tests/test_complete_workflow.py::test_concurrent_exchange_to_same_seat_keeps_one_old_ticket_valid PASSED [ 22%]
+tests/test_complete_workflow.py::test_counter_print_failure_preserves_sale_and_allows_reprint PASSED [ 25%]
+tests/test_complete_workflow.py::test_report_ac15_fixture_empty_filter_and_excludes_cancelled_show PASSED [ 27%]
+tests/test_complete_workflow.py::test_periodic_expiry_releases_holds_at_deadline PASSED [ 30%]
+tests/test_demo_release.py::test_fresh_demo_has_published_shows_and_working_home PASSED [ 33%]
+tests/test_demo_release.py::test_showcase_dates_and_room_layout_use_published_showtimes FAILED [ 36%]
+tests/test_demo_release.py::test_form_login_verifies_credentials_and_reuses_session_for_booking PASSED [ 38%]
+tests/test_demo_release.py::test_payment_received_at_599_precedes_expiry_request_at_600 PASSED [ 41%]
+tests/test_integration_workflow.py::test_complete_ticket_sales_workflow PASSED [ 44%]
+tests/test_schedule_module.py::test_create_showtime_success PASSED       [ 47%]
+tests/test_schedule_module.py::test_buffer_boundary_14min_conflict PASSED [ 50%]
+tests/test_schedule_module.py::test_buffer_boundary_15min_valid PASSED   [ 52%]
+tests/test_schedule_module.py::test_publish_rechecks_updated_film_duration PASSED [ 55%]
+tests/test_schedule_module.py::test_publish_snapshots_showtime_seats PASSED [ 58%]
+tests/test_schedule_module.py::test_stale_revision_rejected PASSED       [ 61%]
+tests/test_schedule_module.py::test_concurrent_conflicting_writes PASSED [ 63%]
+tests/test_schedule_module.py::test_cancel_published_showtime_with_valid_tickets PASSED [ 66%]
+tests/test_schedule_module.py::test_unlisted_film_and_auth_checks PASSED [ 69%]
+tests/test_schedule_module.py::test_update_showtime_blocks_schedule_change_after_tickets_refunded PASSED [ 72%]
+tests/test_schedule_module.py::test_role_permissions_strict_table_4_4_ac17 PASSED [ 75%]
+tests/test_ticket_lookup.py::test_only_published_showtimes_are_returned PASSED [ 77%]
+tests/test_ticket_lookup.py::test_lookup_by_ticket_and_transaction_code PASSED [ 80%]
+tests/test_ticket_lookup.py::test_lookup_requires_cashier PASSED         [ 83%]
+tests/test_ticket_lookup.py::test_reprint_updates_same_ticket_and_audit_atomically PASSED [ 86%]
+tests/test_ticket_lookup.py::test_same_request_code_is_idempotent PASSED [ 88%]
+tests/test_ticket_lookup.py::test_failed_print_does_not_change_ticket_or_audit PASSED [ 91%]
+tests/test_ticket_lookup.py::test_invalid_ticket_cannot_be_reprinted PASSED [ 94%]
+tests/test_ticket_lookup.py::test_reprint_requires_authentication PASSED [ 97%]
+tests/test_ticket_lookup.py::test_http_routes PASSED                     [100%]
+
+================================== FAILURES ===================================
+_________ test_showcase_dates_and_room_layout_use_published_showtimes _________
+
+tmp_path = WindowsPath('C:/Users/Lenovo/AppData/Local/Temp/pytest-of-Lenovo/pytest-64/test_showcase_dates_and_room_l0')
+
+    def test_showcase_dates_and_room_layout_use_published_showtimes(tmp_path):
+        database = tmp_path / "showcase.db"
+        seed_demo_data(database, showcase=True)
+        app = create_app({"TESTING": True, "DATABASE": str(database)})
+        with app.test_client() as client:
+            home = client.get("/").text
+            assert home.count('class="film-card"') == 20
+            assert "Zootopia 2" in home and "108 phút" in home
+            assert home.count("Khởi chiếu tại rạp") == 20
+            assert home.count("Suất cuối đã công bố") == 20
+            assert "Khởi chiếu tham chiếu" not in home and "26/11/2025" not in home
+            showtimes = client.get("/api/lookup/showtimes").json["showtimes"]
+            assert len(showtimes) == 40
+            large_room = next(show for show in showtimes if show["room_name"] == "Phòng Chiếu 01")
+            seats = client.get(f"/api/shows/{large_room['show_id']}/seats").json["seats"]
+            assert len(seats) == 120
+            assert {"A1", "A12", "J12"} <= {seat["seat_label"] for seat in seats}
+    
+        with closing(sqlite3.connect(database)) as conn:
+            films = dict(conn.execute("SELECT title, duration_min FROM films"))
+            assert films == {film.title: film.duration_min for film in SHOWCASE_FILMS}
+            ranges = conn.execute("""
+                SELECT MIN(start_at), MAX(start_at), COUNT(*)
+                FROM showtimes WHERE state='PUBLISHED' GROUP BY film_id
+            """).fetchall()
+            assert len(ranges) == 20
+            assert all(last - first >= 86_400_000 and count == 2 for first, last, count in ranges)
+            assert len({(first // 86_400_000, last // 86_400_000) for first, last, _count in ranges}) > 1
+>           assert not conn.execute("""
+                SELECT a.id FROM showtimes a
+                JOIN showtimes b ON a.room_id=b.room_id AND a.start_at < b.start_at
+                WHERE b.start_at < a.end_at + 900_000
+            """).fetchall()
+E           sqlite3.OperationalError: unrecognized token: "900_000"
+
+tests\test_demo_release.py:73: OperationalError
+---------------------------- Captured stdout call -----------------------------
+Database: C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-64\test_showcase_dates_and_room_l0\showcase.db
+accounts 5
+films 20
+rooms 3
+seats 260
+showtimes 40
+------ generated xml file: d:\CNPM\tests_c5\results\junit_tests_repo.xml ------
+=========================== short test summary info ===========================
+FAILED tests/test_demo_release.py::test_showcase_dates_and_room_layout_use_published_showtimes
+======================== 1 failed, 35 passed in 9.20s =========================

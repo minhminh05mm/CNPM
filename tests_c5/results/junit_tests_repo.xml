@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="36" time="9.152" timestamp="2026-12-03T16:58:56.285029+07:00" hostname="TienNV"><testcase classname="tests.test_complete_workflow" name="test_restricted_operations_and_pages[/api/catalog]" time="0.309" /><testcase classname="tests.test_complete_workflow" name="test_restricted_operations_and_pages[/api/reports]" time="0.271" /><testcase classname="tests.test_complete_workflow" name="test_restricted_operations_and_pages[/api/ticket-actions/history]" time="0.269" /><testcase classname="tests.test_complete_workflow" name="test_catalog_edits_apply_to_new_show_snapshots" time="0.552" /><testcase classname="tests.test_complete_workflow" name="test_admin_cannot_disable_last_admin_and_never_returns_hashes" time="0.841" /><testcase classname="tests.test_complete_workflow" name="test_refund_checks_cutoff_identity_and_print_or_check_in" time="0.432" /><testcase classname="tests.test_complete_workflow" name="test_exchange_retains_old_ticket_until_replacement_and_reports_new_price" time="0.399" /><testcase classname="tests.test_complete_workflow" name="test_concurrent_exchange_to_same_seat_keeps_one_old_ticket_valid" time="0.363" /><testcase classname="tests.test_complete_workflow" name="test_counter_print_failure_preserves_sale_and_allows_reprint" time="0.351" /><testcase classname="tests.test_complete_workflow" name="test_report_ac15_fixture_empty_filter_and_excludes_cancelled_show" time="0.791" /><testcase classname="tests.test_complete_workflow" name="test_periodic_expiry_releases_holds_at_deadline" time="0.261" /><testcase classname="tests.test_demo_release" name="test_fresh_demo_has_published_shows_and_working_home" time="0.232" /><testcase classname="tests.test_demo_release" name="test_showcase_dates_and_room_layout_use_published_showtimes" time="0.262"><failure message="sqlite3.OperationalError: unrecognized token: &quot;900_000&quot;">tmp_path = WindowsPath('C:/Users/Lenovo/AppData/Local/Temp/pytest-of-Lenovo/pytest-64/test_showcase_dates_and_room_l0')
+
+    def test_showcase_dates_and_room_layout_use_published_showtimes(tmp_path):
+        database = tmp_path / "showcase.db"
+        seed_demo_data(database, showcase=True)
+        app = create_app({"TESTING": True, "DATABASE": str(database)})
+        with app.test_client() as client:
+            home = client.get("/").text
+            assert home.count('class="film-card"') == 20
+            assert "Zootopia 2" in home and "108 phút" in home
+            assert home.count("Khởi chiếu tại rạp") == 20
+            assert home.count("Suất cuối đã công bố") == 20
+            assert "Khởi chiếu tham chiếu" not in home and "26/11/2025" not in home
+            showtimes = client.get("/api/lookup/showtimes").json["showtimes"]
+            assert len(showtimes) == 40
+            large_room = next(show for show in showtimes if show["room_name"] == "Phòng Chiếu 01")
+            seats = client.get(f"/api/shows/{large_room['show_id']}/seats").json["seats"]
+            assert len(seats) == 120
+            assert {"A1", "A12", "J12"} &lt;= {seat["seat_label"] for seat in seats}
+    
+        with closing(sqlite3.connect(database)) as conn:
+            films = dict(conn.execute("SELECT title, duration_min FROM films"))
+            assert films == {film.title: film.duration_min for film in SHOWCASE_FILMS}
+            ranges = conn.execute("""
+                SELECT MIN(start_at), MAX(start_at), COUNT(*)
+                FROM showtimes WHERE state='PUBLISHED' GROUP BY film_id
+            """).fetchall()
+            assert len(ranges) == 20
+            assert all(last - first &gt;= 86_400_000 and count == 2 for first, last, count in ranges)
+            assert len({(first // 86_400_000, last // 86_400_000) for first, last, _count in ranges}) &gt; 1
+&gt;           assert not conn.execute("""
+                SELECT a.id FROM showtimes a
+                JOIN showtimes b ON a.room_id=b.room_id AND a.start_at &lt; b.start_at
+                WHERE b.start_at &lt; a.end_at + 900_000
+            """).fetchall()
+E           sqlite3.OperationalError: unrecognized token: "900_000"
+
+tests\test_demo_release.py:73: OperationalError</failure></testcase><testcase classname="tests.test_demo_release" name="test_form_login_verifies_credentials_and_reuses_session_for_booking" time="0.574" /><testcase classname="tests.test_demo_release" name="test_payment_received_at_599_precedes_expiry_request_at_600" time="0.602" /><testcase classname="tests.test_integration_workflow" name="test_complete_ticket_sales_workflow" time="0.250" /><testcase classname="tests.test_schedule_module" name="test_create_showtime_success" time="0.051" /><testcase classname="tests.test_schedule_module" name="test_buffer_boundary_14min_conflict" time="0.053" /><testcase classname="tests.test_schedule_module" name="test_buffer_boundary_15min_valid" time="0.058" /><testcase classname="tests.test_schedule_module" name="test_publish_rechecks_updated_film_duration" time="0.051" /><testcase classname="tests.test_schedule_module" name="test_publish_snapshots_showtime_seats" time="0.066" /><testcase classname="tests.test_schedule_module" name="test_stale_revision_rejected" time="0.055" /><testcase classname="tests.test_schedule_module" name="test_concurrent_conflicting_writes" time="0.089" /><testcase classname="tests.test_schedule_module" name="test_cancel_published_showtime_with_valid_tickets" time="0.060" /><testcase classname="tests.test_schedule_module" name="test_unlisted_film_and_auth_checks" time="0.162" /><testcase classname="tests.test_schedule_module" name="test_update_showtime_blocks_schedule_change_after_tickets_refunded" time="0.247" /><testcase classname="tests.test_schedule_module" name="test_role_permissions_strict_table_4_4_ac17" time="0.088" /><testcase classname="tests.test_ticket_lookup" name="test_only_published_showtimes_are_returned" time="0.072" /><testcase classname="tests.test_ticket_lookup" name="test_lookup_by_ticket_and_transaction_code" time="0.068" /><testcase classname="tests.test_ticket_lookup" name="test_lookup_requires_cashier" time="0.071" /><testcase classname="tests.test_ticket_lookup" name="test_reprint_updates_same_ticket_and_audit_atomically" time="0.074" /><testcase classname="tests.test_ticket_lookup" name="test_same_request_code_is_idempotent" time="0.091" /><testcase classname="tests.test_ticket_lookup" name="test_failed_print_does_not_change_ticket_or_audit" time="0.085" /><testcase classname="tests.test_ticket_lookup" name="test_invalid_ticket_cannot_be_reprinted" time="0.072" /><testcase classname="tests.test_ticket_lookup" name="test_reprint_requires_authentication" time="0.066" /><testcase classname="tests.test_ticket_lookup" name="test_http_routes" time="0.083" /></testsuite></testsuites>

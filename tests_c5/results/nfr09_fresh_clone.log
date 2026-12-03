@@ -1,0 +1,44 @@
+# NFR-09 – bản sao mới từ origin, 2026-12-03 17:03:31
+## git clone --branch cinema-complete-v1 <origin> && git checkout 10ec8db54b6a8327b888fec9a2ded78edc37193f
+HEAD=10ec8db54b6a8327b888fec9a2ded78edc37193f
+app
+C5_Ket_qua_xay_dung.docx
+db
+docs
+Phien_ban_demo.md
+README.md
+README_TICKET_LOOKUP.md
+requirements.txt
+run.py
+scripts
+tests
+ticket_transaction
+## python -m venv .venv ; pip install -r requirements.txt
+[notice] A new release of pip is available: 24.0 -> 26.3
+[notice] To update, run: C:\Users\Lenovo\AppData\Local\Temp\claude\18f9c6378651519e\32e54842-d6f6-4448-b265-60e8d82b6789\scratchpad\fresh3\.venv\Scripts\python.exe -m pip install --upgrade pip
+Python 3.11.8
+Flask        3.1.3
+pytest       9.2.0
+waitress     3.0.2
+## [A] python -m scripts.seed_shared_demo (README), stdout chuyển hướng vào tệp, mã hóa mặc định
+exit code: 0
+stdout:
+    Database: C:\Users\Lenovo\AppData\Local\Temp\claude\18f9c6378651519e\32e54842-d6f6-4448-b265-60e8d82b6789\scratchpad\fresh3\data\cinema.db
+    accounts 5
+    films 20
+    rooms 3
+    seats 260
+    showtimes 40
+stderr (cuối):
+## [B] chạy seed lần 2 trên cùng CSDL (README: phải từ chối)
+exit code: 1
+    RuntimeError: Database \u0111� c� d\u1eef li\u1ec7u nghi\u1ec7p v\u1ee5. Ch\u1ecdn t\u1ec7p CINEMA_DB m\u1edbi: C:\Users\Lenovo\AppData\Local\Temp\claude\18f9c6378651519e\32e54842-d6f6-4448-b265-60e8d82b6789\scratchpad\fresh3\data\cinema.db
+## python run.py (CINEMA_PORT=5077)
+health: {"application":"Cinema Management System","status":"ok"}
+published showtimes: 40 | phòng: ['Phòng Chiếu 01', 'Phòng Chiếu 02', 'Phòng Chiếu 03']
+suất đầu: Zootopia 2 | Phòng Chiếu 01 | 120 ghế
+GET / -> 200
+GET /catalog (chưa đăng nhập) -> 302 /login
+GET /reports (chưa đăng nhập) -> 302 /login
+GET /changes (chưa đăng nhập) -> 302 /login
+## kết thúc 17:04:16
