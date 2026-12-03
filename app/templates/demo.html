@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% set channel = {'CUSTOMER': 'ONLINE', 'CASHIER': 'COUNTER'}.get(role) %}
+{% block scripts %}<script src="{{ url_for('static', filename='cinema.js') }}" defer></script>{% endblock %}
+{% block content %}
+<h1>Lịch chiếu và vé</h1>
+<div class="layout{% if channel %} split{% endif %}">
+  <section class="card" aria-labelledby="schedule-heading">
+    <h2 id="schedule-heading">Lịch chiếu</h2>
+    <form id="search" class="search-fields">
+      <label>Phim
+        <select name="film_id">
+          <option value="">Tất cả phim</option>
+          {% for film in films %}<option value="{{ film.id }}">{{ film.title }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Ngày chiếu <input name="date" type="date"></label>
+      <label>Mã suất <input name="show_id" type="number" min="1" step="1"></label>
+      <div class="actions">
+        <button type="submit">Tìm suất</button>
+        <button id="show-all" type="button" class="secondary">Xem tất cả</button>
+      </div>
+    </form>
+    <p id="search-status" class="notice" role="status"></p>
+    <ul id="shows" class="rows" aria-label="Danh sách suất"></ul>
+  </section>
+
+  {% if channel %}
+  <section id="booking" class="card" data-channel="{{ channel }}" aria-labelledby="booking-heading">
+    <h2 id="booking-heading">{{ 'Bán vé tại quầy' if channel == 'COUNTER' else 'Mua vé trực tuyến' }}</h2>
+    <p id="selected-show" class="muted">Chọn một suất từ lịch chiếu.</p>
+    <p id="seat-status" class="notice" role="status"></p>
+    <div id="seats" class="seat-map" aria-label="Sơ đồ ghế"></div>
+    <div id="seat-actions" class="actions" hidden>
+      <button id="hold" type="button" disabled>Giữ ghế</button>
+      <span id="selected-count" class="muted">0 ghế đã chọn</span>
+      <span class="muted">Hạn giữ chung {{ '5' if channel == 'COUNTER' else '10' }} phút</span>
+    </div>
+
+    <div id="order" class="order" hidden>
+      <h3>Đơn giữ ghế</h3>
+      <p id="order-code"></p>
+      <p id="order-seats"></p>
+      <p id="order-state" class="notice" role="status"></p>
+      <p id="order-deadline" class="muted"></p>
+      <p id="transaction-code" class="muted"></p>
+      <ul id="issued-tickets" class="rows"></ul>
+      <div class="actions">
+        <button id="approve" type="button">Xác nhận mô phỏng</button>
+        <button id="decline" type="button" class="secondary">Mô phỏng từ chối</button>
+        <button id="check-order" type="button" class="secondary">Tra trạng thái đơn</button>
+        <button id="new-order" type="button" class="secondary">Đặt đơn mới</button>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+</div>
+
+{% if role == 'CASHIER' %}
+<section class="card" aria-labelledby="lookup-heading">
+  <h2 id="lookup-heading">Tra cứu và in lại vé</h2>
+  <form id="lookup" class="lookup-fields">
+    <label>Tra theo
+      <select name="lookup_by">
+        <option value="ticket_code">Mã vé</option>
+        <option value="transaction_code">Mã giao dịch</option>
+      </select>
+    </label>
+    <label>Mã cần tra <input name="lookup_code" required></label>
+    <button type="submit">Tra vé</button>
+  </form>
+  <label class="check"><input id="printer-failure" type="checkbox"> Mô phỏng lỗi in</label>
+  <p id="lookup-status" class="notice" role="status"></p>
+  <ul id="lookup-results" class="rows"></ul>
+</section>
+{% endif %}
+
+{% if role in ('SCHEDULER', 'MANAGER') %}
+<section id="manage" class="card" data-role="{{ role }}" aria-labelledby="manage-heading">
+  <h2 id="manage-heading">{{ 'Lập và công bố lịch' if role == 'SCHEDULER' else 'Hủy suất chiếu' }}</h2>
+  <label>Suất chiếu <select id="managed-show"></select></label>
+  {% if role == 'SCHEDULER' %}
+  <form id="edit-show" class="manage-fields">
+    <label>Phim
+      <select name="film_id" required>
+        {% for film in films %}<option value="{{ film.id }}">{{ film.title }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Phòng
+      <select name="room_id" required>
+        {% for room in rooms %}<option value="{{ room.id }}">{{ room.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Giờ chiếu (Việt Nam) <input name="start_at" type="datetime-local" required></label>
+    <label>Giá vé (đồng) <input name="price_vnd" type="number" value="90000" min="1" step="1" required></label>
+    <div class="actions">
+      <button id="save-show" type="submit">Tạo suất</button>
+      <button id="publish-show" type="button" class="secondary" disabled>Công bố suất</button>
+    </div>
+  </form>
+  {% endif %}
+  <form id="cancel-show" class="lookup-fields">
+    <label>Lý do hủy <input name="reason" required></label>
+    <button id="cancel-button" class="danger" type="submit" disabled>Hủy suất</button>
+  </form>
+  <p id="manage-status" class="notice" role="status"></p>
+</section>
+<script type="application/json" id="managed-data">{{ managed | tojson }}</script>
+{% endif %}
+{% endblock %}

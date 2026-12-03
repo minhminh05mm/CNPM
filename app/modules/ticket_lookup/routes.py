@@ -116,6 +116,6 @@ def reprint_ticket():
         ticket_code=payload.get("ticket_code"),
         request_code=payload.get("request_code"),
         printer_success=payload.get("printer_success", True),
-        now_ms=payload.get("now_ms"),
+        now_ms=g.get("write_received_at", payload.get("now_ms")),
     )
     return jsonify(result)

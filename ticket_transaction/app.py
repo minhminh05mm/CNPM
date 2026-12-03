@@ -15,7 +15,8 @@ ticket_bp = Blueprint("ticket_transaction", __name__)
 
 @ticket_bp.before_request
 def stamp_request():
-    g.ticket_received_at = now_ms()
+    received_at = g.get("write_received_at")
+    g.ticket_received_at = now_ms() if received_at is None else received_at
 
 
 def service():

@@ -1,0 +1,85 @@
+from hmac import compare_digest
+from secrets import token_urlsafe
+
+from flask import Blueprint, abort, current_app, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash
+
+from .database import get_db_connection
+
+
+demo_bp = Blueprint("demo", __name__)
+
+
+def form_token():
+    token = session.get("form_token")
+    if not token:
+        token = token_urlsafe(32)
+        session["form_token"] = token
+    return token
+
+
+def verify_form():
+    expected = session.get("form_token")
+    supplied = request.form.get("form_token", "")
+    if not expected or not compare_digest(expected.encode(), supplied.encode()):
+        abort(400)
+
+
+@demo_bp.get("/")
+def home():
+    actor = current_app.config["CURRENT_ACTOR_PROVIDER"]()
+    if actor and not actor["is_active"]:
+        actor = None
+    role = actor["role"] if actor else ""
+    database = get_db_connection()
+    films = database.execute(
+        "SELECT id, title FROM films WHERE is_listed = 1 ORDER BY title"
+    ).fetchall()
+    rooms = []
+    managed = []
+    if role == "SCHEDULER":
+        rooms = database.execute(
+            "SELECT id, name FROM rooms WHERE is_active = 1 ORDER BY name"
+        ).fetchall()
+    if role in ("SCHEDULER", "MANAGER"):
+        states = ("DRAFT", "PUBLISHED") if role == "SCHEDULER" else ("PUBLISHED", "PUBLISHED")
+        managed = [
+            dict(row)
+            for row in database.execute(
+                """SELECT id AS show_id, film_id, room_id, film_title, room_name,
+                          start_at, price_vnd, state, revision
+                   FROM showtimes WHERE state IN (?, ?) ORDER BY start_at, id""",
+                states,
+            )
+        ]
+    return render_template(
+        "demo.html", actor=actor, role=role, films=films, rooms=rooms,
+        managed=managed, form_token=form_token() if actor else "",
+    )
+
+
+@demo_bp.route("/login", methods=("GET", "POST"))
+def login():
+    if request.method == "POST":
+        verify_form()
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        row = get_db_connection().execute(
+            "SELECT id, password_hash FROM accounts WHERE username = ? AND is_active = 1",
+            (username,),
+        ).fetchone()
+        if row and check_password_hash(row["password_hash"], password):
+            session.clear()
+            session["actor_id"] = row["id"]
+            return redirect(url_for("demo.home"))
+        return render_template(
+            "login.html", form_token=form_token(), error="Tên tài khoản hoặc mật khẩu không đúng."
+        ), 401
+    return render_template("login.html", form_token=form_token(), error=None)
+
+
+@demo_bp.post("/logout")
+def logout():
+    verify_form()
+    session.clear()
+    return redirect(url_for("demo.home"))

@@ -1,6 +1,9 @@
 
 import os
 from pathlib import Path
+from time import time_ns
+
+from werkzeug.security import generate_password_hash
 
 from app.database import connect_database, init_database
 
@@ -32,10 +35,11 @@ TABLES_TO_CHECK = [
 ]
 
 
-def seed_demo_data():
-    init_database(DATABASE_PATH)
+def seed_demo_data(database_path=DATABASE_PATH):
+    database_path = Path(database_path)
+    init_database(database_path)
 
-    connection = connect_database(DATABASE_PATH)
+    connection = connect_database(database_path)
 
     try:
         connection.execute("BEGIN IMMEDIATE")
@@ -59,32 +63,11 @@ def seed_demo_data():
             )
 
         # 1. Tạo tài khoản demo.
-        # password_hash là giá trị đánh dấu, chưa dùng để đăng nhập.
+        demo_password = os.environ.get("CINEMA_DEMO_PASSWORD") or "PSE104-demo-local"
+        password_hash = generate_password_hash(demo_password)
         accounts = [
-            (
-                "demo_scheduler",
-                "DEMO_ONLY_NOT_A_PASSWORD_HASH",
-                "SCHEDULER",
-                1
-            ),
-            (
-                "demo_manager",
-                "DEMO_ONLY_NOT_A_PASSWORD_HASH",
-                "MANAGER",
-                1
-            ),
-            (
-                "demo_cashier",
-                "DEMO_ONLY_NOT_A_PASSWORD_HASH",
-                "CASHIER",
-                1
-            ),
-            (
-                "demo_customer",
-                "DEMO_ONLY_NOT_A_PASSWORD_HASH",
-                "CUSTOMER",
-                1
-            )
+            (f"demo_{role.lower()}", password_hash, role, 1)
+            for role in ("SCHEDULER", "MANAGER", "CASHIER", "CUSTOMER")
         ]
 
         connection.executemany(
@@ -98,8 +81,8 @@ def seed_demo_data():
 
         # 2. Tạo danh mục phim.
         films = [
-            ("Phim Demo Tich Hop", 120, 1),
-            ("Phim Demo Ngung Chieu", 100, 0)
+            ("Phim Demo Tích Hợp", 120, 1),
+            ("Phim Demo Ngừng Chiếu", 100, 0)
         ]
 
         connection.executemany(
@@ -117,12 +100,12 @@ def seed_demo_data():
             INSERT INTO rooms (name, is_active)
             VALUES (?, ?)
             """,
-            ("Phong Chieu 01", 1)
+            ("Phòng Chiếu 01", 1)
         )
 
         room_id = connection.execute(
             "SELECT id FROM rooms WHERE name = ?",
-            ("Phong Chieu 01",)
+            ("Phòng Chiếu 01",)
         ).fetchone()[0]
 
         # 4. Tạo 10 ghế cho phòng.
@@ -139,6 +122,30 @@ def seed_demo_data():
             seats
         )
 
+        # Hai suất mẫu nằm cách nhau hơn khoảng đệm 15 phút.
+        film = connection.execute(
+            "SELECT id, title, duration_min FROM films WHERE is_listed = 1"
+        ).fetchone()
+        published_at = time_ns() // 1_000_000
+        for hours_until_show in (1, 4):
+            start_at = published_at + hours_until_show * 3_600_000
+            show = connection.execute(
+                """INSERT INTO showtimes
+                   (film_id, room_id, start_at, end_at, state, film_title, room_name,
+                    price_vnd, published_at)
+                   VALUES (?, ?, ?, ?, 'PUBLISHED', ?, ?, ?, ?)""",
+                (
+                    film["id"], room_id, start_at,
+                    start_at + film["duration_min"] * 60_000,
+                    film["title"], "Phòng Chiếu 01", 90_000, published_at,
+                ),
+            )
+            connection.execute(
+                """INSERT INTO showtime_seats (show_id, seat_id, room_id, seat_label)
+                   SELECT ?, id, room_id, label FROM seats WHERE room_id = ? AND is_enabled = 1""",
+                (show.lastrowid, room_id),
+            )
+
         # Hoàn tất toàn bộ dữ liệu trong một transaction.
         connection.execute("COMMIT")
 
@@ -146,7 +153,7 @@ def seed_demo_data():
         print("NAP DU LIEU DEMO THANH CONG")
         print("=" * 50)
 
-        print(f"Database: {DATABASE_PATH.resolve()}")
+        print(f"Database: {database_path.resolve()}")
 
         print("\nTai khoan:")
         for row in connection.execute(
@@ -173,7 +180,7 @@ def seed_demo_data():
         )
 
         print("\nLuu y:")
-        print("- Chua tao suat chieu.")
+        print("- Da tao 2 suat chieu mau da cong bo.")
         print("- Chua tao don dat ve.")
         print("- Chua phat hanh ve.")
 

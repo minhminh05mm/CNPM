@@ -1,5 +1,6 @@
 
 import os
+from secrets import token_hex
 
 from flask import Flask, jsonify, session
 
@@ -12,6 +13,8 @@ from .database import (
 
 from .modules.schedule import schedule_bp
 from .modules.ticket_lookup import ticket_lookup_bp
+from .demo import demo_bp
+from .write_queue import register_write_queue
 
 from ticket_transaction.app import ticket_bp
 
@@ -43,10 +46,8 @@ def create_app(test_config=None):
     app = Flask(__name__)
 
     app.config.from_mapping(
-        SECRET_KEY=os.environ.get(
-            "FLASK_SECRET_KEY",
-            "dev-only-change-this-secret"
-        ),
+        SECRET_KEY=os.environ.get("FLASK_SECRET_KEY") or token_hex(32),
+        SESSION_COOKIE_SAMESITE="Lax",
         DATABASE=os.environ.get(
             "CINEMA_DB",
             str(DEFAULT_DATABASE_PATH)
@@ -79,10 +80,13 @@ def create_app(test_config=None):
         get_current_actor
     )
 
+    register_write_queue(app)
+
     # Register the three functional modules.
     app.register_blueprint(schedule_bp)
     app.register_blueprint(ticket_bp)
     app.register_blueprint(ticket_lookup_bp)
+    app.register_blueprint(demo_bp)
 
     # Application-level database cleanup.
     app.teardown_appcontext(close_db_connection)
