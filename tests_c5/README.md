@@ -1,6 +1,6 @@
 # Bộ kiểm thử mục 5.2
 
-Bộ ca kiểm thử chính thức TC-01–TC-64 cho bản 1.0.0 trên nhánh cinema-complete-v1, commit `10ec8db54b6a8327b888fec9a2ded78edc37193f` (xem [Phien_ban_demo.md](../Phien_ban_demo.md)). Kết quả và biểu mẫu nằm trong [Bao_cao_kiem_thu_C5.docx](../Bao_cao_kiem_thu_C5.docx) và [Tong_hop_yeu_cau_kiem_thu.xlsx](../Tong_hop_yeu_cau_kiem_thu.xlsx).
+Bộ ca kiểm thử chính thức TC-01–TC-64 cho bản 1.0.0 trên nhánh cinema-complete-v1, commit `10ec8db54b6a8327b888fec9a2ded78edc37193f` (xem [Phien_ban_demo.md](../Phien_ban_demo.md)). Toàn bộ phiếu kiểm thử, ma trận truy vết, độ đo và bảng số liệu nằm trong [báo cáo Word mục 5.2](../Bao_cao_kiem_thu_C5.docx).
 
 | Tệp | Ca |
 |---|---|
