@@ -1,0 +1,87 @@
+{
+  "measured_at": "2026-12-03 15:12:58",
+  "environment": {
+    "os": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.8",
+    "sqlite": "3.43.1",
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "logical_cpus_host": 8,
+    "server_cpu_affinity": [
+      0,
+      1
+    ],
+    "server_processes": 2,
+    "ram_host_gb": 31.7,
+    "server_rss_mb_end": 38.7,
+    "server": "Waitress 24 threads, 1 process",
+    "seats_per_show": 120,
+    "sessions": "20 (5 COUNTER + 15 ONLINE), same host as server"
+  },
+  "A_schedule_lookup": {
+    "n": 400,
+    "min_ms": 6.4,
+    "mean_ms": 56.5,
+    "p50_ms": 53.6,
+    "p95_ms": 113.4,
+    "max_ms": 173.5,
+    "within_limit_pct": 100.0,
+    "limit_s": 3.0,
+    "errors": 0
+  },
+  "B_seat_map": {
+    "n": 400,
+    "min_ms": 16.3,
+    "mean_ms": 172.8,
+    "p50_ms": 161.7,
+    "p95_ms": 272.6,
+    "max_ms": 287.0,
+    "within_limit_pct": 100.0,
+    "limit_s": 3.0,
+    "errors": 0
+  },
+  "C_seat_sync": {
+    "n": 380,
+    "min_ms": 196.6,
+    "mean_ms": 682.9,
+    "p50_ms": 705.5,
+    "p95_ms": 744.0,
+    "max_ms": 770.2,
+    "within_limit_pct": 100.0,
+    "limit_s": 2.0,
+    "poll_interval_ms": 750.0,
+    "held_samples": 190,
+    "sold_samples": 190,
+    "by_direction": {
+      "COUNTER->COUNTER": {
+        "n": 20,
+        "p95_ms": 694.8,
+        "max_ms": 694.8
+      },
+      "COUNTER->ONLINE": {
+        "n": 75,
+        "p95_ms": 736.8,
+        "max_ms": 744.8
+      },
+      "ONLINE->COUNTER": {
+        "n": 75,
+        "p95_ms": 700.6,
+        "max_ms": 715.5
+      },
+      "ONLINE->ONLINE": {
+        "n": 210,
+        "p95_ms": 749.4,
+        "max_ms": 770.2
+      }
+    }
+  },
+  "D_counter_api_flow": {
+    "n": 20,
+    "min_ms": 53.1,
+    "mean_ms": 55.0,
+    "p50_ms": 54.1,
+    "p95_ms": 57.8,
+    "max_ms": 57.8,
+    "within_limit_pct": 100.0,
+    "limit_s": 45.0
+  }
+}

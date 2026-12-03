@@ -1,0 +1,43 @@
+# NFR-09 – bản sao mới của kho mã, 2026-12-03 15:17:18
+## git clone /d/CNPM && git checkout 1da15da
+HEAD=1da15dafb846154f303b7e49ca9edcd86a532e90
+app
+C5_Ket_qua_xay_dung.docx
+db
+docs
+Phien_ban_demo.md
+README.md
+README_TICKET_LOOKUP.md
+requirements.txt
+run.py
+scripts
+tests
+ticket_transaction
+## python -m venv .venv ; pip install -r requirements.txt
+Python 3.11.8
+Flask        3.1.3
+pytest       9.2.0
+waitress     3.0.2
+## [A] seed với stdout chuyển hướng vào tệp, mã hóa mặc định của hệ thống (cp1252)
+exit code: 1
+
+Phim:
+trích stderr của [A]:
+    File "C:\Users\Lenovo\AppData\Local\Temp\claude\18f9c6378651519e\32e54842-d6f6-4448-b265-60e8d82b6789\scratchpad\fresh2\scripts\seed_shared_demo.py", line 168, in seed_demo_data
+    print(dict(row))
+    UnicodeEncodeError: 'charmap' codec can't encode character '\u1ee3' in position 36: character maps to <undefined>
+dữ liệu sau lần chạy [A]: {'accounts': 4, 'films': 2, 'showtimes': 2, 'showtime_seats': 20}
+## [B] seed theo README với PYTHONIOENCODING=utf-8 (CSDL mặc định data/cinema.db)
+exit code: 0
+số dòng in ra: 24
+## [C] seed lần 2 trên cùng CSDL (README: phải từ chối)
+exit code: 1
+RuntimeError: Database không trống. Không thực hiện nạp dữ liệu để tránh ghi đè: {'accounts': 4, 'films': 2, 'rooms': 1, 'seats': 10, 'showtimes': 2, 'showtime_seats': 20}
+## python run.py (Waitress, CINEMA_PORT=5077)
+health: {"application":"Cinema Management System","status":"ok"}
+
+published showtimes: 2
+  1 Phim Demo Tích Hợp Phòng Chiếu 01 PUBLISHED
+  2 Phim Demo Tích Hợp Phòng Chiếu 01 PUBLISHED
+GET / -> 200
+## kết thúc 15:17:23

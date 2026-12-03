@@ -1,0 +1,32 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.8, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Lenovo\AppData\Local\Temp\claude\18f9c6378651519e\32e54842-d6f6-4448-b265-60e8d82b6789\scratchpad\venv\Scripts\python.exe
+rootdir: C:\Users\Lenovo\AppData\Local\Temp\claude\18f9c6378651519e\32e54842-d6f6-4448-b265-60e8d82b6789\scratchpad\wt
+collecting ... collected 24 items
+
+tests/test_demo_release.py::test_fresh_demo_has_published_shows_and_working_home PASSED [  4%]
+tests/test_demo_release.py::test_form_login_verifies_credentials_and_reuses_session_for_booking PASSED [  8%]
+tests/test_demo_release.py::test_payment_received_at_599_precedes_expiry_request_at_600 PASSED [ 12%]
+tests/test_integration_workflow.py::test_complete_ticket_sales_workflow PASSED [ 16%]
+tests/test_schedule_module.py::test_create_showtime_success PASSED       [ 20%]
+tests/test_schedule_module.py::test_buffer_boundary_14min_conflict PASSED [ 25%]
+tests/test_schedule_module.py::test_buffer_boundary_15min_valid PASSED   [ 29%]
+tests/test_schedule_module.py::test_publish_rechecks_updated_film_duration PASSED [ 33%]
+tests/test_schedule_module.py::test_publish_snapshots_showtime_seats PASSED [ 37%]
+tests/test_schedule_module.py::test_stale_revision_rejected PASSED       [ 41%]
+tests/test_schedule_module.py::test_concurrent_conflicting_writes PASSED [ 45%]
+tests/test_schedule_module.py::test_cancel_published_showtime_with_valid_tickets PASSED [ 50%]
+tests/test_schedule_module.py::test_unlisted_film_and_auth_checks PASSED [ 54%]
+tests/test_schedule_module.py::test_update_showtime_blocks_schedule_change_after_tickets_refunded PASSED [ 58%]
+tests/test_schedule_module.py::test_role_permissions_strict_table_4_4_ac17 PASSED [ 62%]
+tests/test_ticket_lookup.py::test_only_published_showtimes_are_returned PASSED [ 66%]
+tests/test_ticket_lookup.py::test_lookup_by_ticket_and_transaction_code PASSED [ 70%]
+tests/test_ticket_lookup.py::test_lookup_requires_cashier PASSED         [ 75%]
+tests/test_ticket_lookup.py::test_reprint_updates_same_ticket_and_audit_atomically PASSED [ 79%]
+tests/test_ticket_lookup.py::test_same_request_code_is_idempotent PASSED [ 83%]
+tests/test_ticket_lookup.py::test_failed_print_does_not_change_ticket_or_audit PASSED [ 87%]
+tests/test_ticket_lookup.py::test_invalid_ticket_cannot_be_reprinted PASSED [ 91%]
+tests/test_ticket_lookup.py::test_reprint_requires_authentication PASSED [ 95%]
+tests/test_ticket_lookup.py::test_http_routes PASSED                     [100%]
+
+- generated xml file: C:\Users\Lenovo\AppData\Local\Temp\claude\18f9c6378651519e\32e54842-d6f6-4448-b265-60e8d82b6789\scratchpad\results\junit_tests_51.xml -
+============================= 24 passed in 2.83s ==============================

@@ -1,0 +1,152 @@
+{
+  "measured_at": "2026-12-03 15:14:57",
+  "browsers": {
+    "chrome": "158.0.8127.91",
+    "msedge": "158.0.4370.45"
+  },
+  "playwright": "sync_api, headless",
+  "results": [
+    {
+      "check": "TC46_tra_lich_thieu_tieu_chi_rong_loi_tai",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "15:14:34",
+      "observed": "thiếu tiêu chí/rỗng/lỗi tải hiển thị đúng thông báo; lọc theo phim: 2 suất",
+      "screenshot": "chrome-desktop_TC46_tra_lich_thieu_tieu_chi_rong_loi_tai.png"
+    },
+    {
+      "check": "TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "15:14:36",
+      "observed": "ghế hiển thị chữ 'Trống'; suất: Phim Demo Tích Hợp · 16:14 3/12/26; ghế chọn: A1, A2; hạn chung 10 phút",
+      "screenshot": "chrome-desktop_TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan.png"
+    },
+    {
+      "check": "TC48_giu_ca_don_va_dong_bo_sang_phien_quay",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "15:14:37",
+      "observed": "phiên quầy thấy A1,A2 'Đang giữ' sau 883 ms (gồm vẽ giao diện); đơn: Hạn giữ còn 600 giây",
+      "screenshot": "chrome-desktop_TC48_giu_ca_don_va_dong_bo_sang_phien_quay.png"
+    },
+    {
+      "check": "TC49_tranh_ghe_409_tai_lai_so_do",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "15:14:38",
+      "observed": "thu ngân giữ A3 sau khi khách khác vừa giữ: báo lỗi, tải lại sơ đồ, không tạo đơn",
+      "screenshot": "chrome-desktop_TC49_tranh_ghe_409_tai_lai_so_do.png"
+    },
+    {
+      "check": "TC50_mat_phan_hoi_thanh_toan_can_kiem_tra",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "15:14:38",
+      "observed": "khi mất phản hồi: 'Cần kiểm tra. Dùng Tra trạng thái đơn để đối chiếu.'; sau Tra trạng thái đơn: Đã phát vé, 2 vé",
+      "screenshot": "chrome-desktop_TC50_mat_phan_hoi_thanh_toan_can_kiem_tra.png"
+    },
+    {
+      "check": "TC51_tra_ve_loi_in_va_in_lai",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "15:14:38",
+      "observed": "vé TKT-79A8B754480C48E4AE7272511FA24FB0: lỗi in giữ nguyên vé; in lại -> Đã in lại TKT-79A8B754480C48E4AE7272511FA24FB0 · Số lần in lại: 1",
+      "screenshot": "chrome-desktop_TC51_tra_ve_loi_in_va_in_lai.png"
+    },
+    {
+      "check": "TC52_tu_choi_thanh_toan_giu_han",
+      "browser": "chrome-desktop",
+      "status": "PASS",
+      "started": "15:14:39",
+      "observed": "bị từ chối; expires_at giữ nguyên (1796286279467); nút xác nhận vẫn dùng được để thử lại",
+      "screenshot": "chrome-desktop_TC52_tu_choi_thanh_toan_giu_han.png"
+    },
+    {
+      "check": "TC46_tra_lich_thieu_tieu_chi_rong_loi_tai",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "15:14:41",
+      "observed": "thiếu tiêu chí/rỗng/lỗi tải hiển thị đúng thông báo; lọc theo phim: 2 suất",
+      "screenshot": "msedge-desktop_TC46_tra_lich_thieu_tieu_chi_rong_loi_tai.png"
+    },
+    {
+      "check": "TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "15:14:45",
+      "observed": "ghế hiển thị chữ 'Trống'; suất: Phim Demo Tích Hợp · 16:14 3/12/26; ghế chọn: A4, A5; hạn chung 10 phút",
+      "screenshot": "msedge-desktop_TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan.png"
+    },
+    {
+      "check": "TC48_giu_ca_don_va_dong_bo_sang_phien_quay",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "15:14:45",
+      "observed": "phiên quầy thấy A4,A5 'Đang giữ' sau 894 ms (gồm vẽ giao diện); đơn: Hạn giữ còn 600 giây",
+      "screenshot": "msedge-desktop_TC48_giu_ca_don_va_dong_bo_sang_phien_quay.png"
+    },
+    {
+      "check": "TC49_tranh_ghe_409_tai_lai_so_do",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "15:14:46",
+      "observed": "thu ngân giữ A6 sau khi khách khác vừa giữ: báo lỗi, tải lại sơ đồ, không tạo đơn",
+      "screenshot": "msedge-desktop_TC49_tranh_ghe_409_tai_lai_so_do.png"
+    },
+    {
+      "check": "TC50_mat_phan_hoi_thanh_toan_can_kiem_tra",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "15:14:46",
+      "observed": "khi mất phản hồi: 'Cần kiểm tra. Dùng Tra trạng thái đơn để đối chiếu.'; sau Tra trạng thái đơn: Đã phát vé, 2 vé",
+      "screenshot": "msedge-desktop_TC50_mat_phan_hoi_thanh_toan_can_kiem_tra.png"
+    },
+    {
+      "check": "TC51_tra_ve_loi_in_va_in_lai",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "15:14:47",
+      "observed": "vé TKT-0F4C783F3F404CCFAFB6D187F658CC48: lỗi in giữ nguyên vé; in lại -> Đã in lại TKT-0F4C783F3F404CCFAFB6D187F658CC48 · Số lần in lại: 1",
+      "screenshot": "msedge-desktop_TC51_tra_ve_loi_in_va_in_lai.png"
+    },
+    {
+      "check": "TC52_tu_choi_thanh_toan_giu_han",
+      "browser": "msedge-desktop",
+      "status": "PASS",
+      "started": "15:14:47",
+      "observed": "bị từ chối; expires_at giữ nguyên (1796286287816); nút xác nhận vẫn dùng được để thử lại",
+      "screenshot": "msedge-desktop_TC52_tu_choi_thanh_toan_giu_han.png"
+    },
+    {
+      "check": "TC53_mua_ve_tren_khung_dien_thoai",
+      "browser": "chrome-mobile390x844",
+      "status": "PASS",
+      "started": "15:14:49",
+      "observed": "tra lịch, chọn ghế, giữ và xác nhận đạt; không tràn ngang ở 390 px",
+      "screenshot": "chrome-mobile390x844_TC53_mua_ve_tren_khung_dien_thoai.png"
+    }
+  ],
+  "display_timing": {
+    "search": {
+      "n": 20,
+      "mean_ms": 105.6,
+      "p95_ms": 155.1,
+      "max_ms": 155.2,
+      "within_3s_pct": 100.0
+    },
+    "seat_map": {
+      "n": 20,
+      "mean_ms": 107.5,
+      "p95_ms": 154.0,
+      "max_ms": 154.3,
+      "within_3s_pct": 100.0
+    }
+  },
+  "chrome_ui_sync_ms": {
+    "held": 883
+  },
+  "msedge_ui_sync_ms": {
+    "held": 894
+  }
+}
