@@ -13,6 +13,9 @@ from .database import (
 
 from .modules.schedule import schedule_bp
 from .modules.ticket_lookup import ticket_lookup_bp
+from .modules.catalog import catalog_bp
+from .modules.ticket_actions import ticket_actions_bp
+from .modules.reports import reports_bp
 from .demo import demo_bp
 from .write_queue import register_write_queue
 
@@ -82,10 +85,12 @@ def create_app(test_config=None):
 
     register_write_queue(app)
 
-    # Register the three functional modules.
     app.register_blueprint(schedule_bp)
     app.register_blueprint(ticket_bp)
     app.register_blueprint(ticket_lookup_bp)
+    app.register_blueprint(catalog_bp)
+    app.register_blueprint(ticket_actions_bp)
+    app.register_blueprint(reports_bp)
     app.register_blueprint(demo_bp)
 
     # Application-level database cleanup.

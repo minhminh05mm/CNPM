@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Hoàn và đổi vé · PSE.G104{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='changes.js') }}" defer></script>{% endblock %}
+{% block content %}
+<h1>Hoàn và đổi vé</h1>
+<div class="layout split" id="ticket-changes" data-role="{{ actor.role }}">
+  <section class="card">
+    <h2>{{ 'Tìm vé' if actor.role == 'MANAGER' else 'Vé của tôi' }}</h2>
+    <form id="ticket-search" class="lookup-fields">
+      <label>Mã vé <input name="code" maxlength="80" {% if actor.role == 'MANAGER' %}required{% endif %}></label>
+      <button type="submit">Tra vé</button>
+    </form>
+    <p id="ticket-status" class="notice" role="status"></p>
+    <ul id="change-tickets" class="rows"></ul>
+  </section>
+  <section class="card">
+    <h2>Xử lý vé</h2>
+    <p class="muted">Vé trực tuyến còn hiệu lực, chưa in, chưa qua soát và còn ít nhất 45 phút trước giờ chiếu có thể hoàn hoặc đổi.</p>
+    <form id="change-form" class="fields">
+      <label>Mã vé <input name="ticket_code" readonly required></label>
+      <label>Thao tác
+        <select name="kind"><option value="REFUND">Hoàn vé</option><option value="EXCHANGE">Đổi vé</option></select>
+      </label>
+      <fieldset id="exchange-target" class="fields" hidden>
+        <label>Suất đích <select name="target_show_id"></select></label>
+        <label>Ghế đích <select name="target_seat_id"></select></label>
+      </fieldset>
+      <label>Lý do <input name="reason" required maxlength="500"></label>
+      <button type="submit" disabled>Xác nhận xử lý</button>
+    </form>
+    <p id="action-status" class="notice" role="status"></p>
+  </section>
+</div>
+{% if actor.role == 'MANAGER' %}
+<section class="card">
+  <h2>Lịch sử hoàn và đổi vé</h2>
+  <form id="change-history" class="lookup-fields">
+    <label>Mã vé (không bắt buộc) <input name="code" maxlength="80"></label>
+    <button type="submit">Lọc lịch sử</button>
+  </form>
+  <p id="history-status" class="notice" role="status"></p>
+  <ul id="action-history" class="rows"></ul>
+</section>
+{% endif %}
+{% endblock %}

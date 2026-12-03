@@ -43,7 +43,11 @@
       <p id="order-state" class="notice" role="status"></p>
       <p id="order-deadline" class="muted"></p>
       <p id="transaction-code" class="muted"></p>
+      <p id="print-status" class="notice" role="status"></p>
       <ul id="issued-tickets" class="rows"></ul>
+      {% if channel == 'COUNTER' %}
+        <label class="check"><input id="first-print-failure" type="checkbox"> Mô phỏng lỗi in lần đầu</label>
+      {% endif %}
       <div class="actions">
         <button id="approve" type="button">Xác nhận mô phỏng</button>
         <button id="decline" type="button" class="secondary">Mô phỏng từ chối</button>

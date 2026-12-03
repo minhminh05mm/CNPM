@@ -67,7 +67,7 @@ def seed_demo_data(database_path=DATABASE_PATH):
         password_hash = generate_password_hash(demo_password)
         accounts = [
             (f"demo_{role.lower()}", password_hash, role, 1)
-            for role in ("SCHEDULER", "MANAGER", "CASHIER", "CUSTOMER")
+            for role in ("SCHEDULER", "MANAGER", "CASHIER", "CUSTOMER", "ADMIN")
         ]
 
         connection.executemany(
@@ -127,7 +127,7 @@ def seed_demo_data(database_path=DATABASE_PATH):
             "SELECT id, title, duration_min FROM films WHERE is_listed = 1"
         ).fetchone()
         published_at = time_ns() // 1_000_000
-        for hours_until_show in (1, 4):
+        for hours_until_show, price_vnd in ((1, 90_000), (4, 110_000)):
             start_at = published_at + hours_until_show * 3_600_000
             show = connection.execute(
                 """INSERT INTO showtimes
@@ -137,7 +137,7 @@ def seed_demo_data(database_path=DATABASE_PATH):
                 (
                     film["id"], room_id, start_at,
                     start_at + film["duration_min"] * 60_000,
-                    film["title"], "Phòng Chiếu 01", 90_000, published_at,
+                    film["title"], "Phòng Chiếu 01", price_vnd, published_at,
                 ),
             )
             connection.execute(

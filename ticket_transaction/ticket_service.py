@@ -29,7 +29,7 @@ class TicketService:
         with self.connection:
             yield
 
-    def _expire(self, at):
+    def expire_holds(self, at):
         self.connection.execute("""
             DELETE FROM seat_holds WHERE order_id IN
             (SELECT id FROM booking_orders WHERE state='HELD' AND expires_at<=?)
@@ -38,7 +38,7 @@ class TicketService:
             UPDATE booking_orders SET state='EXPIRED' WHERE state='HELD' AND expires_at<=?
         """, (at,))
 
-    def _blocked(self, show_id, seats):
+    def seats_are_blocked(self, show_id, seats):
         placeholders = ','.join('?' for _ in seats)
         return self.connection.execute(f"""
             SELECT seat_id FROM seat_holds WHERE show_id=? AND seat_id IN ({placeholders})
@@ -60,7 +60,7 @@ class TicketService:
                 or any(type(s) is not int for s in seat_ids) or len(set(seat_ids)) != len(seat_ids)):
             raise TicketError('INVALID_SEAT_COUNT', 'Chọn từ 1 đến 8 ghế khác nhau')
         with self._write():
-            self._expire(at)
+            self.expire_holds(at)
             show = self.connection.execute("SELECT * FROM showtimes WHERE id=?", (show_id,)).fetchone()
             if not show or show['state'] != 'PUBLISHED':
                 raise TicketError('SHOW_UNAVAILABLE', 'Suất chưa mở bán', 409)
@@ -70,7 +70,7 @@ class TicketService:
                 (show_id, *seat_ids)).fetchone()[0]
             if count != len(seat_ids):
                 raise TicketError('INVALID_SEAT', 'Có ghế ngoài suất chiếu', 409)
-            if self._blocked(show_id, seat_ids):
+            if self.seats_are_blocked(show_id, seat_ids):
                 raise TicketError('SEAT_UNAVAILABLE', 'Có ghế đang giữ hoặc đã bán', 409)
             code = make_code('ORD')
             deadline = at + (300000 if channel == 'COUNTER' else 600000)
@@ -94,18 +94,39 @@ class TicketService:
         return order
 
     def _result(self, order, outcome, at):
-        tickets = []
-        if outcome == 'APPROVED':
-            tickets = [r[0] for r in self.connection.execute('SELECT code FROM tickets WHERE order_id=? ORDER BY id', (order['id'],))]
-        result = dict(order_code=order['code'], outcome=outcome, status='PAID' if outcome == 'APPROVED' else outcome, tickets=tickets)
+        details = self.issued_tickets(order["id"]) if outcome == 'APPROVED' else []
+        result = dict(order_code=order['code'], outcome=outcome,
+                      status='PAID' if outcome == 'APPROVED' else outcome,
+                      tickets=[ticket["code"] for ticket in details], ticket_details=details)
+        result.update(self.counter_print_result(order["code"]))
         if outcome == 'DECLINED':
             result.update(expires_at=order['expires_at'], remaining_ms=max(0, order['expires_at'] - at))
         return result
 
-    def pay_order(self, order_code, transaction_code, payment_result, current=None):
+    def counter_print_result(self, order_code):
+        row = self.connection.execute(
+            "SELECT outcome FROM audit_events WHERE action='PRINT_TICKETS' AND entity_type='ORDER' AND entity_code=?",
+            (order_code,),
+        ).fetchone()
+        return {"print_status": row["outcome"]} if row else {}
+
+    def issued_tickets(self, order_id):
+        rows = self.connection.execute("""
+            SELECT t.code, t.seat_id, t.status, t.price_vnd, ss.seat_label,
+                   s.film_title, s.room_name, s.start_at
+            FROM tickets t
+            JOIN showtimes s ON s.id=t.show_id
+            JOIN showtime_seats ss ON ss.show_id=t.show_id AND ss.seat_id=t.seat_id
+            WHERE t.order_id=? ORDER BY t.id
+        """, (order_id,))
+        return [dict(row) for row in rows]
+
+    def pay_order(self, order_code, transaction_code, payment_result, current=None, *, printer_success=True):
         at = now_ms() if current is None else current
         if not isinstance(transaction_code, str) or not transaction_code.strip() or payment_result not in ('SUCCESS','FAILED'):
             raise TicketError('INVALID_PAYMENT', 'Mã hoặc kết quả thanh toán không hợp lệ')
+        if type(printer_success) is not bool:
+            raise TicketError('INVALID_PRINT_RESULT', 'Kết quả in phải là giá trị đúng hoặc sai')
         with self._write():
             order = self.get_order(order_code)
             event = self.connection.execute('SELECT * FROM payment_events WHERE transaction_code=?', (transaction_code,)).fetchone()
@@ -115,7 +136,7 @@ class TicketService:
                 return self._result(order, event['outcome'], event['received_at'])
             if order['state'] in ('PAID','REFUND_REQUIRED'):
                 raise TicketError('ORDER_FINALIZED', 'Đơn đã có kết quả thanh toán', 409)
-            self._expire(at)
+            self.expire_holds(at)
             items = self.connection.execute('SELECT * FROM order_items WHERE order_id=? ORDER BY position', (order['id'],)).fetchall()
             show = self.connection.execute('SELECT state FROM showtimes WHERE id=?', (order['show_id'],)).fetchone()
             expired = at >= order['expires_at']
@@ -127,7 +148,7 @@ class TicketService:
                 outcome = 'REFUND_REQUIRED'
             elif expired:
                 seats = [item['seat_id'] for item in items]
-                outcome = 'REFUND_REQUIRED' if self._blocked(order['show_id'], seats) else 'APPROVED'
+                outcome = 'REFUND_REQUIRED' if self.seats_are_blocked(order['show_id'], seats) else 'APPROVED'
             else:
                 held = self.connection.execute('SELECT COUNT(*) FROM seat_holds WHERE order_id=?', (order['id'],)).fetchone()[0]
                 outcome = 'APPROVED' if held == len(items) and order['state'] == 'HELD' else 'REFUND_REQUIRED'
@@ -136,11 +157,18 @@ class TicketService:
                 state = 'PAID' if outcome == 'APPROVED' else outcome
                 self.connection.execute('UPDATE booking_orders SET state=? WHERE id=?', (state, order['id']))
             if outcome == 'APPROVED':
+                at_counter = order["channel"] == "COUNTER"
+                printed_at = at if at_counter and printer_success else None
                 for item in items:
                     self.connection.execute("""
-                        INSERT INTO tickets(code,order_id,original_order_id,show_id,seat_id,price_vnd,status,issued_at)
-                        VALUES(?,?,?,?,?,?,'VALID',?)
-                    """, (make_code('TKT'), order['id'], order['id'], order['show_id'], item['seat_id'], item['price_vnd'], at))
+                        INSERT INTO tickets(code,order_id,original_order_id,show_id,seat_id,
+                                            price_vnd,status,issued_at,printed_at)
+                        VALUES(?,?,?,?,?,?,'VALID',?,?)
+                    """, (make_code('TKT'), order['id'], order['id'], order['show_id'],
+                          item['seat_id'], item['price_vnd'], at, printed_at))
+                if at_counter:
+                    self._audit(order["actor_id"], "PRINT_TICKETS", order_code,
+                                "SUCCESS" if printer_success else "FAILED", at, "USER")
             amount = sum(i['price_vnd'] for i in items) if outcome in ('REFUND_REQUIRED','APPROVED') else 0
             self.connection.execute("""
                 INSERT INTO payment_events(transaction_code,order_id,outcome,received_at,amount_vnd) VALUES(?,?,?,?,?)
@@ -150,14 +178,14 @@ class TicketService:
 
     def order_detail(self, code, current=None):
         with self._write():
-            self._expire(now_ms() if current is None else current)
+            self.expire_holds(now_ms() if current is None else current)
             order = self.get_order(code)
-            rows = self.connection.execute('SELECT code,seat_id,status,price_vnd FROM tickets WHERE order_id=?', (order['id'],))
-            return dict(order_code=code, status=order['state'], expires_at=order['expires_at'], tickets=[dict(r) for r in rows])
+            return dict(order_code=code, status=order['state'], expires_at=order['expires_at'],
+                        tickets=self.issued_tickets(order['id']), **self.counter_print_result(code))
 
     def seat_map(self, show_id, current=None):
         with self._write():
-            self._expire(now_ms() if current is None else current)
+            self.expire_holds(now_ms() if current is None else current)
             rows = self.connection.execute("""
                 SELECT ss.seat_id, ss.seat_label, o.expires_at,
                        CASE WHEN t.id IS NOT NULL THEN 'SOLD' WHEN h.order_id IS NOT NULL THEN 'HELD' ELSE 'AVAILABLE' END AS state

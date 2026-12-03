@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Rạp chiếu phim PSE.G104{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='cinema.css') }}">
+  <script src="{{ url_for('static', filename='shared.js') }}" defer></script>
   {% block scripts %}{% endblock %}
 </head>
 <body>
@@ -24,6 +25,16 @@
       {% endif %}
     </div>
   </header>
-  <main class="content">{% block content %}{% endblock %}</main>
+  <main class="content">
+    {% if actor and actor.role in ('ADMIN', 'MANAGER', 'CUSTOMER') %}
+      <nav class="actions workspace-nav" aria-label="Tác vụ">
+        <a href="{{ url_for('demo.home') }}">Lịch và vé</a>
+        {% if actor.role == 'ADMIN' %}<a href="{{ url_for('demo.operations', page='catalog') }}">Quản trị danh mục</a>{% endif %}
+        {% if actor.role in ('MANAGER', 'CUSTOMER') %}<a href="{{ url_for('demo.operations', page='changes') }}">Hoàn và đổi vé</a>{% endif %}
+        {% if actor.role == 'MANAGER' %}<a href="{{ url_for('demo.operations', page='reports') }}">Báo cáo</a>{% endif %}
+      </nav>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
 </body>
 </html>

@@ -83,6 +83,14 @@ button:disabled { opacity: .48; cursor: default; }
 .seat span { font-size: .73rem; font-weight: 500; }
 .order { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 18px; }
 .order .actions { margin-top: 14px; }
+.workspace-nav { gap: 10px 20px; margin-bottom: 22px; }
+.workspace-nav a { font-weight: 650; text-underline-offset: 4px; }
+#exchange-target { min-width: 0; border: 1px solid var(--line); border-radius: 7px; padding: 12px; }
+.table-scroll { overflow-x: auto; }
+.data-table { border-collapse: collapse; width: 100%; min-width: 34rem; }
+.data-table th, .data-table td { border-bottom: 1px solid var(--line); padding: 8px 12px; text-align: right; }
+.data-table :is(th, td):first-child { text-align: left; }
+.data-table thead, .data-table tfoot { background: var(--field); }
 
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; }

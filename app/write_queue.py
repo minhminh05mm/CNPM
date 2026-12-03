@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from threading import Condition
 from time import time_ns
 
@@ -13,30 +14,43 @@ def uses_write_turn():
         # Reading seats or an order also expires stale holds in this module.
         return True
     return (
-        request.blueprint == "schedule" and request.method in ("POST", "PUT")
+        request.blueprint in ("schedule", "catalog", "ticket_actions") and request.method in ("POST", "PUT")
         or request.endpoint == "ticket_lookup.reprint_ticket"
     )
 
 
+class WriteQueue:
+    def __init__(self):
+        self.condition = Condition()
+        self.next_ticket = self.serving = 0
+
+    @contextmanager
+    def turn(self):
+        with self.condition:
+            received_at = now_ms()
+            ticket = self.next_ticket
+            self.next_ticket += 1
+            self.condition.wait_for(lambda: ticket == self.serving)
+        try:
+            yield received_at
+        finally:
+            with self.condition:
+                self.serving += 1
+                self.condition.notify_all()
+
+
 def register_write_queue(app):
-    condition = Condition()
-    next_ticket = serving = 0
+    queue = app.extensions["write_queue"] = WriteQueue()
 
     @app.before_request
     def enter_write_queue():
-        nonlocal next_ticket
         if uses_write_turn():
-            with condition:
-                received_at = now_ms()
-                ticket = next_ticket
-                next_ticket += 1
-                condition.wait_for(lambda: ticket == serving)
-            g.write_received_at = received_at
+            turn = g.write_turn = queue.turn()
+            g.write_received_at = turn.__enter__()
 
     @app.teardown_request
     def leave_write_queue(_error):
-        nonlocal serving
-        if g.pop("write_received_at", None) is not None:
-            with condition:
-                serving += 1
-                condition.notify_all()
+        turn = g.pop("write_turn", None)
+        if turn is not None:
+            g.pop("write_received_at", None)
+            turn.__exit__(None, None, None)

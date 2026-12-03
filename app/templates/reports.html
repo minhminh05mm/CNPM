@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Báo cáo · PSE.G104{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='reports.js') }}" defer></script>{% endblock %}
+{% block content %}
+<h1>Doanh thu và tỷ lệ lấp đầy</h1>
+<section class="card">
+  <h2>Phạm vi báo cáo</h2>
+  <form id="report-filter" class="manage-fields">
+    <label>Thống kê theo
+      <select name="group_by"><option value="show">Suất</option><option value="film">Phim</option><option value="day">Ngày chiếu</option></select>
+    </label>
+    <label>Mã phim <input name="film_id" type="number" min="1"></label>
+    <label>Mã suất <input name="show_id" type="number" min="1"></label>
+    <label>Từ ngày chiếu <input name="date_from" type="date"></label>
+    <label>Đến ngày chiếu <input name="date_to" type="date"></label>
+    <div class="actions"><button type="submit">Xem báo cáo</button></div>
+  </form>
+  <p id="report-status" class="notice" role="status"></p>
+</section>
+<section class="card" id="report-content" hidden>
+  <h2>Kết quả</h2>
+  <p id="report-scope" class="muted"></p>
+  <div class="table-scroll" tabindex="0" aria-label="Bảng số liệu báo cáo">
+    <table class="data-table">
+      <thead><tr><th scope="col">Phạm vi</th><th scope="col">Ghế khả dụng</th><th scope="col">Vé hợp lệ</th><th scope="col">Doanh thu</th><th scope="col">Lấp đầy</th></tr></thead>
+      <tbody id="report-rows"></tbody>
+      <tfoot id="report-total"></tfoot>
+    </table>
+  </div>
+</section>
+{% endblock %}

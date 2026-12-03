@@ -58,6 +58,23 @@ def home():
     )
 
 
+@demo_bp.get("/catalog", defaults={"page": "catalog"})
+@demo_bp.get("/changes", defaults={"page": "changes"})
+@demo_bp.get("/reports", defaults={"page": "reports"})
+def operations(page):
+    permissions = {
+        "catalog": ("ADMIN",),
+        "changes": ("CUSTOMER", "MANAGER"),
+        "reports": ("MANAGER",),
+    }
+    actor = current_app.config["CURRENT_ACTOR_PROVIDER"]()
+    if not actor:
+        return redirect(url_for("demo.login"))
+    if not actor["is_active"] or actor["role"] not in permissions[page]:
+        abort(403)
+    return render_template(f"{page}.html", actor=actor, form_token=form_token())
+
+
 @demo_bp.route("/login", methods=("GET", "POST"))
 def login():
     if request.method == "POST":

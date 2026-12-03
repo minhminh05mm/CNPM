@@ -1,66 +1,5 @@
 "use strict";
 
-const el = (id) => document.getElementById(id);
-const vietnamTime = new Intl.DateTimeFormat("vi-VN", {
-    dateStyle: "short", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh",
-});
-const vnd = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND" });
-const labels = {
-    AVAILABLE: "Trống", HELD: "Đang giữ", SOLD: "Đã bán",
-    DRAFT: "Nháp", PUBLISHED: "Đã công bố", CANCELLED: "Đã hủy",
-    APPROVED: "Đã phát vé", PAID: "Đã phát vé", DECLINED: "Thanh toán bị từ chối",
-    REFUND_REQUIRED: "Cần hoàn tiền mô phỏng", REJECTED_EXPIRED: "Đơn quầy đã hết hạn",
-    EXPIRED: "Hết hạn giữ", VOID: "Đơn đã hủy", VALID: "Hợp lệ",
-    NEEDS_REFUND_OR_EXCHANGE: "Cần hoàn hoặc đổi", REFUNDED: "Đã hoàn", EXCHANGED: "Đã đổi",
-};
-
-class ApiError extends Error {
-    constructor(status, data) {
-        super(data.message || "Yêu cầu chưa thực hiện được.");
-        this.status = status;
-        this.code = data.error;
-    }
-}
-
-async function api(path, method = "GET", body) {
-    const options = { method, cache: "no-store" };
-    if (body !== undefined) {
-        options.headers = { "Content-Type": "application/json" };
-        options.body = JSON.stringify(body);
-    }
-    const response = await fetch(path, options);
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new ApiError(response.status, data);
-    return data;
-}
-
-function message(id, value, kind = "") {
-    el(id).textContent = value;
-    el(id).dataset.kind = kind;
-}
-
-function action(text, handler, style = "secondary") {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = style;
-    button.textContent = text;
-    button.addEventListener("click", handler);
-    return button;
-}
-
-function listRow(title, detail) {
-    const line = document.createElement("li");
-    const text = document.createElement("div");
-    const name = document.createElement("strong");
-    const desc = document.createElement("div");
-    name.textContent = title;
-    desc.className = "row-detail";
-    desc.textContent = detail;
-    text.append(name, desc);
-    line.append(text);
-    return line;
-}
-
 const search = el("search");
 let searchRevision = 0;
 async function loadShows(filters = new URLSearchParams()) {
@@ -221,11 +160,20 @@ function showOrder(data) {
     el("order").hidden = false;
     el("order-code").textContent = "Mã đơn " + order.order_code;
     message("order-state", labels[data.outcome || order.status] || order.status);
+    const print = data.print_status;
+    message("print-status", print === "SUCCESS" ? "Đã xuất lệnh in mô phỏng."
+        : print === "FAILED" ? "Lỗi in mô phỏng. Vé còn hiệu lực, dùng Tra cứu và in lại vé." : "",
+        print === "FAILED" ? "pending" : "success");
     const list = el("issued-tickets");
     list.replaceChildren();
-    for (const ticket of data.tickets || []) {
+    for (const ticket of data.ticket_details || data.tickets || []) {
         const code = typeof ticket === "string" ? ticket : ticket.code;
-        list.append(listRow(code, typeof ticket === "string" ? "" : (labels[ticket.status] || "")));
+        const detail = typeof ticket === "string" ? "" : [
+            ticket.film_title, ticket.start_at && vietnamTime.format(ticket.start_at),
+            ticket.room_name, ticket.seat_label && "Ghế " + ticket.seat_label,
+            ticket.price_vnd !== undefined && vnd.format(ticket.price_vnd), labels[ticket.status],
+        ].filter(Boolean).join(" · ");
+        list.append(listRow(code, detail));
     }
     deadline();
     updateOrderButtons();
@@ -260,7 +208,10 @@ async function pay(result) {
     if (busy || !order) return;
     busy = true;
     updateOrderButtons();
-    attempt ||= { transaction_code: crypto.randomUUID(), payment_result: result };
+    if (!attempt) {
+        attempt = { transaction_code: crypto.randomUUID(), payment_result: result };
+        if (el("first-print-failure")) attempt.printer_success = !el("first-print-failure").checked;
+    }
     el("transaction-code").textContent = "Mã giao dịch " + attempt.transaction_code;
     try {
         showOrder(await api("/api/orders/" + order.order_code + "/pay", "POST", attempt));

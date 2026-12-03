@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Quản trị danh mục · PSE.G104{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='catalog.js') }}" defer></script>{% endblock %}
+{% block content %}
+<h1>Quản trị danh mục</h1>
+<p id="catalog-status" class="notice" role="status"></p>
+<div class="layout split">
+  <section class="card">
+    <h2>Phim</h2>
+    <form id="films-form" class="fields">
+      <label>Hồ sơ phim <select name="record"></select></label>
+      <label>Tên phim <input name="title" required maxlength="200"></label>
+      <label>Thời lượng (phút) <input name="duration_min" type="number" min="1" max="1440" required></label>
+      <label class="check"><input name="is_listed" type="checkbox" checked> Niêm yết</label>
+      <button type="submit">Lưu phim</button>
+    </form>
+    <ul id="films-list" class="rows"></ul>
+  </section>
+  <section class="card">
+    <h2>Phòng chiếu</h2>
+    <form id="rooms-form" class="fields">
+      <label>Hồ sơ phòng <select name="record"></select></label>
+      <label>Tên phòng <input name="name" required maxlength="100"></label>
+      <label class="check"><input name="is_active" type="checkbox" checked> Phòng hoạt động</label>
+      <button type="submit">Lưu phòng</button>
+    </form>
+    <ul id="rooms-list" class="rows"></ul>
+  </section>
+  <section class="card">
+    <h2>Sơ đồ ghế</h2>
+    <form id="seats-form" class="fields">
+      <label>Phòng của ghế <select name="room_id" required></select></label>
+      <label>Ghế <select name="record"></select></label>
+      <label>Mã ghế <input name="label" required maxlength="16"></label>
+      <label class="check"><input name="is_enabled" type="checkbox" checked> Ghế khả dụng</label>
+      <button type="submit">Lưu ghế</button>
+    </form>
+    <ul id="seats-list" class="rows"></ul>
+  </section>
+  <section class="card">
+    <h2>Tài khoản</h2>
+    <form id="accounts-form" class="fields">
+      <label>Hồ sơ tài khoản <select name="record"></select></label>
+      <label>Tên tài khoản <input name="username" required maxlength="64" autocomplete="off"></label>
+      <label>Vai trò
+        <select name="role">
+          <option value="CUSTOMER">Khách hàng</option>
+          <option value="CASHIER">Thu ngân</option>
+          <option value="SCHEDULER">Người lập lịch</option>
+          <option value="MANAGER">Quản lý rạp</option>
+          <option value="ADMIN">Quản trị viên</option>
+        </select>
+      </label>
+      <label>Mật khẩu <input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label>
+      <p class="muted">Khi sửa tài khoản, để trống mật khẩu để giữ mật khẩu hiện tại.</p>
+      <label class="check"><input name="is_active" type="checkbox" checked> Tài khoản hoạt động</label>
+      <button type="submit">Lưu tài khoản</button>
+    </form>
+    <ul id="accounts-list" class="rows"></ul>
+  </section>
+</div>
+{% endblock %}

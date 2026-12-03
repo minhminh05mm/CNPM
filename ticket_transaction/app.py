@@ -96,7 +96,10 @@ def hold():
 def pay(code):
     svc = order_service(code)
     body = payload()
-    return jsonify(svc.pay_order(code, body.get("transaction_code"), body.get("payment_result"), g.ticket_received_at))
+    print_options = {"printer_success": body["printer_success"]} if "printer_success" in body else {}
+    return jsonify(svc.pay_order(
+        code, body.get("transaction_code"), body.get("payment_result"), g.ticket_received_at, **print_options
+    ))
 
 
 @ticket_bp.get("/api/orders/<code>")
