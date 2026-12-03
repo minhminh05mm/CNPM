@@ -13,8 +13,9 @@ Bộ ca kiểm thử chính thức TC-01–TC-64 cho bản 1.0.0 trên nhánh ci
 | test_c5_bao_cao.py | TC-59–TC-60: doanh thu, tỷ lệ lấp đầy theo MT-06 |
 | test_c5_quyen_quan_tri.py | TC-62: quyền với chức năng quản trị, báo cáo, hoàn/đổi |
 | test_c5_in_lan_dau_het_han_nen.py | TC-63: in lần đầu tại quầy; TC-64: tác vụ nền giải phóng ghế |
-| perf/nfr01_perf.py | TC-40–TC-42, TC-44: đo NFR-01 trên run.py |
-| ui/ui_check.py | TC-46–TC-53 và phần giao diện của TC-55, 57, 58, 59, 61, 62 trên Chrome/Edge |
+| perf/nfr01_perf.py | TC-40–TC-42, TC-44: thời gian API, độ trễ ghế và tải báo cáo trên run.py |
+| ui/ui_check.py | TC-46–TC-53 và phần giao diện của TC-55, 57, 58, 59, 61, 62. Đo riêng từ thao tác đến đủ danh sách suất và đến đủ 120 nút ghế (TC-40, TC-41). |
+| ui/supplemental_check.py | TC-43 qua 20 giao dịch tại quầy, TC-47 trên sơ đồ thu ngân và TC-54 trên Pixel 7 mô phỏng. |
 | results/ | JUnit XML, log, số liệu đo, ảnh chụp của lần chạy ngày 03/12/2026 |
 
 Mỗi ca API dùng CSDL SQLite tạm và đồng hồ điều khiển qua `app.write_queue.now_ms`. Sau mỗi ca, `conftest.py` kiểm tra hai bất biến của mục 2.3: không có lịch vi phạm 15 phút đệm và không có cặp suất–ghế có hơn một vé hợp lệ.
@@ -27,6 +28,9 @@ $env:PYTHONIOENCODING = "utf-8"
 .\.venv\Scripts\python.exe -m pip install requests psutil playwright
 .\.venv\Scripts\python.exe tests_c5\perf\nfr01_perf.py --out tests_c5\results --report-ui
 .\.venv\Scripts\python.exe tests_c5\ui\ui_check.py --out tests_c5\results\ui
+.\.venv\Scripts\python.exe tests_c5\ui\supplemental_check.py --out tests_c5\results\supplemental
 ~~~
 
 `ui_check.py` và `--report-ui` dùng Chrome và Edge đã cài trên máy (`--channels chrome,msedge`). Đặt biến `C5_INVARIANTS` tới một tệp `.jsonl` để ghi số liệu bất biến của từng ca. `-o junit_family=xunit1` giữ thuộc tính `release_lag_ms` của TC-64 trong JUnit XML.
+
+Kết quả rà soát ngày 03/12/2026 nằm ở `results/retest/` và `results/supplemental/`. Bộ hồi quy có 113 lượt pytest (77 mục 5.2 và 36 của kho mã), 12 unittest và 27 kiểm tra trình duyệt đạt. Hồ sơ nghiệm thu có 61/64 ca đạt. TC-43 đã chạy tự động qua giao diện, TC-54 đã chạy trên cấu hình Pixel 7 mô phỏng và TC-44 đã đo trên máy ghim 2 CPU logic nhưng có hơn 4 GB RAM. UAT qua người dùng, thử trên điện thoại vật lý và đo tải báo cáo trên cấu hình 2 vCPU/4 GB RAM được ghi riêng trong bảng kết quả.

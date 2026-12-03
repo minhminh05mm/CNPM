@@ -73,7 +73,7 @@ def test_showcase_dates_and_room_layout_use_published_showtimes(tmp_path):
         assert not conn.execute("""
             SELECT a.id FROM showtimes a
             JOIN showtimes b ON a.room_id=b.room_id AND a.start_at < b.start_at
-            WHERE b.start_at < a.end_at + 900_000
+            WHERE b.start_at < a.end_at + 900000
         """).fetchall()
 
 

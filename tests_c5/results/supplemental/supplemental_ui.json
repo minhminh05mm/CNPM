@@ -1,0 +1,40 @@
+{
+  "measured_at": "2026-12-03T19:38:13+07:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16",
+  "sqlite": "3.53.1",
+  "chrome": "159.0.8154.59",
+  "server": "run.py / Waitress / loopback",
+  "TC43": {
+    "simulation": "PASS",
+    "trials": 20,
+    "mean_s": 0.1949,
+    "min_s": 0.1554,
+    "max_s": 0.2324,
+    "criterion_s": 45,
+    "human_uat": "NOT_RUN"
+  },
+  "TC47_counter": {
+    "status": "PASS",
+    "held": "A1",
+    "sold": "A2",
+    "available": "A3",
+    "counter_selected": [
+      "A3",
+      "A4"
+    ],
+    "window_minutes": 5
+  },
+  "TC54": {
+    "simulation": "PASS",
+    "physical_device": "NOT_RUN",
+    "profile": "Pixel 7",
+    "viewport": {
+      "width": 412,
+      "height": 839
+    },
+    "touch": true,
+    "show_id": 1,
+    "ticket_code": "TKT-CFAAB31701EC46AEA2958DC0E7A57CC4"
+  }
+}

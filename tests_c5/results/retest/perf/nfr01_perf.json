@@ -1,0 +1,512 @@
+{
+  "measured_at": "2026-12-03 19:30:46",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "sqlite": "3.53.1",
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "logical_cpus_host": 8,
+    "server_cpu_affinity": [
+      0,
+      1
+    ],
+    "server_processes": 2,
+    "ram_host_gb": 31.8,
+    "server_rss_mb_end": 44.0,
+    "server": "run.py: Waitress 24 threads + expiry worker, 1 process",
+    "seats_per_show": 120,
+    "sessions": "20 (5 COUNTER + 15 ONLINE), same host as server"
+  },
+  "A_schedule_lookup": {
+    "n": 400,
+    "min_ms": 3.9,
+    "mean_ms": 28.6,
+    "p50_ms": 26.0,
+    "p95_ms": 56.9,
+    "max_ms": 104.7,
+    "within_limit_pct": 100.0,
+    "limit_s": 3.0,
+    "errors": 0
+  },
+  "B_seat_map": {
+    "n": 400,
+    "min_ms": 8.4,
+    "mean_ms": 49.7,
+    "p50_ms": 51.1,
+    "p95_ms": 53.9,
+    "max_ms": 57.1,
+    "within_limit_pct": 100.0,
+    "limit_s": 3.0,
+    "errors": 0
+  },
+  "C_seat_sync": {
+    "n": 380,
+    "min_ms": 243.6,
+    "mean_ms": 697.4,
+    "p50_ms": 719.4,
+    "p95_ms": 743.8,
+    "max_ms": 750.9,
+    "within_limit_pct": 100.0,
+    "limit_s": 2.0,
+    "poll_interval_ms": 750.0,
+    "held_samples": 190,
+    "sold_samples": 190,
+    "by_direction": {
+      "COUNTER->COUNTER": {
+        "n": 20,
+        "p95_ms": 722.6,
+        "max_ms": 722.6
+      },
+      "COUNTER->ONLINE": {
+        "n": 75,
+        "p95_ms": 746.1,
+        "max_ms": 750.9
+      },
+      "ONLINE->COUNTER": {
+        "n": 75,
+        "p95_ms": 719.3,
+        "max_ms": 722.8
+      },
+      "ONLINE->ONLINE": {
+        "n": 210,
+        "p95_ms": 744.3,
+        "max_ms": 750.5
+      }
+    }
+  },
+  "D_counter_api_flow": {
+    "n": 20,
+    "min_ms": 29.3,
+    "mean_ms": 32.2,
+    "p50_ms": 31.5,
+    "p95_ms": 46.4,
+    "max_ms": 46.4,
+    "within_limit_pct": 100.0,
+    "limit_s": 45.0
+  },
+  "E_report": {
+    "n": 30,
+    "min_ms": 7.2,
+    "mean_ms": 8.3,
+    "p50_ms": 7.6,
+    "p95_ms": 13.0,
+    "max_ms": 15.9,
+    "within_limit_pct": 100.0,
+    "limit_s": 5.0,
+    "data": {
+      "film_id": 2,
+      "shows": 90,
+      "seats_per_show": 120,
+      "date_from": "2026-11-03",
+      "date_to": "2026-12-02",
+      "orders": 1260,
+      "tickets_issued": 10080,
+      "tickets_valid": 9720,
+      "reference_revenue_vnd": 923400000,
+      "reference_occupancy_pct": 90.0,
+      "seed_seconds": 3.3
+    },
+    "background_load": "20 sessions polling a 120-seat map every 750 ms",
+    "totals_by_group": {
+      "show": {
+        "available_seats": 10800,
+        "occupancy_percent": 90.0,
+        "revenue_vnd": 923400000,
+        "sold_seats": 9720
+      },
+      "film": {
+        "available_seats": 10800,
+        "occupancy_percent": 90.0,
+        "revenue_vnd": 923400000,
+        "sold_seats": 9720
+      },
+      "day": {
+        "available_seats": 10800,
+        "occupancy_percent": 90.0,
+        "revenue_vnd": 923400000,
+        "sold_seats": 9720
+      }
+    },
+    "revenue_deviation_pct": {
+      "show": 0.0,
+      "film": 0.0,
+      "day": 0.0
+    },
+    "requests": [
+      {
+        "group": "show",
+        "seconds": 0.0111,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.0076,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0084,
+        "rows": 30,
+        "bytes": 4124
+      },
+      {
+        "group": "show",
+        "seconds": 0.009,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.0075,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0072,
+        "rows": 30,
+        "bytes": 4124
+      },
+      {
+        "group": "show",
+        "seconds": 0.0075,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.0085,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0074,
+        "rows": 30,
+        "bytes": 4124
+      },
+      {
+        "group": "show",
+        "seconds": 0.0073,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.0085,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0074,
+        "rows": 30,
+        "bytes": 4124
+      },
+      {
+        "group": "show",
+        "seconds": 0.0074,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.0074,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0075,
+        "rows": 30,
+        "bytes": 4124
+      },
+      {
+        "group": "show",
+        "seconds": 0.0096,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.0073,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0075,
+        "rows": 30,
+        "bytes": 4124
+      },
+      {
+        "group": "show",
+        "seconds": 0.0076,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.0083,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0074,
+        "rows": 30,
+        "bytes": 4124
+      },
+      {
+        "group": "show",
+        "seconds": 0.0077,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.0074,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0077,
+        "rows": 30,
+        "bytes": 4124
+      },
+      {
+        "group": "show",
+        "seconds": 0.0083,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.0074,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0076,
+        "rows": 30,
+        "bytes": 4124
+      },
+      {
+        "group": "show",
+        "seconds": 0.0075,
+        "rows": 90,
+        "bytes": 14661
+      },
+      {
+        "group": "film",
+        "seconds": 0.013,
+        "rows": 1,
+        "bytes": 395
+      },
+      {
+        "group": "day",
+        "seconds": 0.0159,
+        "rows": 30,
+        "bytes": 4124
+      }
+    ]
+  },
+  "E_report_ui": {
+    "n": 30,
+    "min_ms": 26.5,
+    "mean_ms": 36.1,
+    "p50_ms": 38.6,
+    "p95_ms": 40.2,
+    "max_ms": 46.3,
+    "within_limit_pct": 100.0,
+    "limit_s": 5.0,
+    "chrome": "159.0.8154.59",
+    "end_point": "click 'Xem báo cáo' -> rows and total rendered",
+    "samples": [
+      {
+        "group": "show",
+        "seconds": 0.0463,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.04,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.0367,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "show",
+        "seconds": 0.0387,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.0386,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.038,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "show",
+        "seconds": 0.0371,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.0338,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.039,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "show",
+        "seconds": 0.0394,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.0389,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.0393,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "show",
+        "seconds": 0.038,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.0277,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.0402,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "show",
+        "seconds": 0.034,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.0288,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.0265,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "show",
+        "seconds": 0.0352,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.0278,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.0393,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "show",
+        "seconds": 0.0349,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.0268,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.0399,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "show",
+        "seconds": 0.0327,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.0267,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.04,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "show",
+        "seconds": 0.0389,
+        "rows": 90,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "film",
+        "seconds": 0.039,
+        "rows": 1,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      },
+      {
+        "group": "day",
+        "seconds": 0.0395,
+        "rows": 30,
+        "total": "Tổng 10800 9720 923.400.000 ₫ 90%"
+      }
+    ]
+  }
+}

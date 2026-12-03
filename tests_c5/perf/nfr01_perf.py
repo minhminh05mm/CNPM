@@ -409,6 +409,8 @@ def main():
         e_ui = report_ui_test(base, report_data) if args.report_ui else None
         rss = max(p.memory_info().rss for p in tree)
     finally:
+        for child in reversed(proc.children(recursive=True)):
+            child.terminate()
         server.terminate()
         server.wait(timeout=10)
 

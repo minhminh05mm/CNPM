@@ -1,0 +1,60 @@
+[PASS] chrome-desktop TC46_tra_lich_thieu_tieu_chi_rong_loi_tai: thiếu tiêu chí/rỗng/lỗi tải hiển thị đúng thông báo; lọc theo phim: 2 suất
+[PASS] chrome-desktop TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan: chú giải chữ: Trống / Đang giữ / Đã bán; ghế A1 aria-label 'A1 · Trống'; 10 hàng ghế; suất: Zootopia 2 · Phòng Chiếu 01 · 10:00 4/12/26; ghế chọn: A1, A2; hạn chung 10 phút
+[PASS] chrome-desktop TC48_giu_ca_don_va_dong_bo_sang_phien_quay: phiên quầy thấy A1,A2 'Đang giữ' sau 841 ms (gồm vẽ giao diện); đơn: Hạn giữ còn 600 giây
+[PASS] chrome-desktop TC49_tranh_ghe_409_tai_lai_so_do: thu ngân giữ A3 sau khi khách khác vừa giữ: báo lỗi, tải lại sơ đồ, không tạo đơn
+[PASS] chrome-desktop TC50_mat_phan_hoi_thanh_toan_can_kiem_tra: khi mất phản hồi: 'Cần kiểm tra. Dùng Tra trạng thái đơn để đối chiếu.'; sau Tra trạng thái đơn: Đã phát vé, 2 vé
+[PASS] chrome-desktop TC51_tra_ve_loi_in_va_in_lai: vé TKT-55E012EC632B4755883995C9E38D937C: lỗi in giữ nguyên vé; in lại -> Đã in lại TKT-55E012EC632B4755883995C9E38D937C · Số lần in lại: 1
+[PASS] chrome-desktop TC52_tu_choi_thanh_toan_giu_han: bị từ chối; expires_at giữ nguyên (1796301579085); nút xác nhận vẫn dùng được để thử lại
+[PASS] chrome-desktop TC55_quan_tri_phim_tren_giao_dien: Đã lưu bản ghi #21. 'Phim giao diện C5 chrome' 95 phút, Đang niêm yết; thời lượng 0 bị chặn ở biểu mẫu
+[PASS] chrome-desktop TC57_hoan_ve_tren_giao_dien: vé TKT-25D4114C9FDB49E0AF8604769DE184F0: Đã hoàn 90.000 ₫ · Phiếu REF-866C28B0DD7941159ED3FB4970F73C44; danh sách vé ghi 'Đã hoàn'
+[PASS] chrome-desktop TC58_doi_ve_mat_phan_hoi_thu_lai: vé TKT-2B7EAA1822374C1888C1B869E9FAD3AE: mất phản hồi -> 'Chưa nhận được kết quả. Dùng Thử lại yêu cầu để tra lại cùng thao tác.'; Thử lại yêu cầu -> 'Đã đổi sang vé TKT-EA132EB78E5B448D9BC3CD4E4A788A25 · Giá mới 110.000 ₫'
+[PASS] chrome-desktop TC61_lich_su_hoan_doi_cho_quan_ly: lịch sử có hoàn và đổi của demo_customer; ví dụ: Hoàn vé · TKT-25D4114C9FDB49E0AF8604769DE184F0 19:29 3/12/26 · demo_customer · Hoàn tất · Kiểm thử giao diện hoàn vé · REF-866C28B0DD7941159ED3FB4970F73C44 · 90.000 ₫
+[PASS] chrome-desktop TC59_bao_cao_tren_giao_dien: theo phim: 20 dòng, Tổng 3680 2 200.000 ₫ 0,05%; phạm vi rỗng: Tổng 0 0 0 ₫ 0%
+[PASS] chrome-desktop TC62_trang_quan_tri_tu_choi_sai_vai_tro: thu ngân mở /catalog -> 403, /reports -> 403, /changes -> 403
+[PASS] msedge-desktop TC46_tra_lich_thieu_tieu_chi_rong_loi_tai: thiếu tiêu chí/rỗng/lỗi tải hiển thị đúng thông báo; lọc theo phim: 2 suất
+[PASS] msedge-desktop TC47_so_do_ghe_chu_giai_va_thong_tin_truoc_xac_nhan: chú giải chữ: Trống / Đang giữ / Đã bán; ghế B1 aria-label 'B1 · Trống'; 10 hàng ghế; suất: Zootopia 2 · Phòng Chiếu 01 · 10:00 4/12/26; ghế chọn: B1, B2; hạn chung 10 phút
+[PASS] msedge-desktop TC48_giu_ca_don_va_dong_bo_sang_phien_quay: phiên quầy thấy B1,B2 'Đang giữ' sau 827 ms (gồm vẽ giao diện); đơn: Hạn giữ còn 600 giây
+[PASS] msedge-desktop TC49_tranh_ghe_409_tai_lai_so_do: thu ngân giữ B3 sau khi khách khác vừa giữ: báo lỗi, tải lại sơ đồ, không tạo đơn
+[PASS] msedge-desktop TC50_mat_phan_hoi_thanh_toan_can_kiem_tra: khi mất phản hồi: 'Cần kiểm tra. Dùng Tra trạng thái đơn để đối chiếu.'; sau Tra trạng thái đơn: Đã phát vé, 2 vé
+[PASS] msedge-desktop TC51_tra_ve_loi_in_va_in_lai: vé TKT-CCB41760CDC34A6D84510B70C9652371: lỗi in giữ nguyên vé; in lại -> Đã in lại TKT-CCB41760CDC34A6D84510B70C9652371 · Số lần in lại: 1
+[PASS] msedge-desktop TC52_tu_choi_thanh_toan_giu_han: bị từ chối; expires_at giữ nguyên (1796301588849); nút xác nhận vẫn dùng được để thử lại
+[PASS] msedge-desktop TC55_quan_tri_phim_tren_giao_dien: Đã lưu bản ghi #22. 'Phim giao diện C5 msedge' 95 phút, Đang niêm yết; thời lượng 0 bị chặn ở biểu mẫu
+[PASS] msedge-desktop TC57_hoan_ve_tren_giao_dien: vé TKT-F744B712ACB34297828FEA7EC8811294: Đã hoàn 90.000 ₫ · Phiếu REF-F330EAC655C645D499DE1A3D9F86CC07; danh sách vé ghi 'Đã hoàn'
+[PASS] msedge-desktop TC58_doi_ve_mat_phan_hoi_thu_lai: vé TKT-B70357D5202244878245338CE78408E5: mất phản hồi -> 'Chưa nhận được kết quả. Dùng Thử lại yêu cầu để tra lại cùng thao tác.'; Thử lại yêu cầu -> 'Đã đổi sang vé TKT-0694814973094874A6DEEEDA9BFE91C8 · Giá mới 110.000 ₫'
+[PASS] msedge-desktop TC61_lich_su_hoan_doi_cho_quan_ly: lịch sử có hoàn và đổi của demo_customer; ví dụ: Hoàn vé · TKT-F744B712ACB34297828FEA7EC8811294 19:29 3/12/26 · demo_customer · Hoàn tất · Kiểm thử giao diện hoàn vé · REF-F330EAC655C645D499DE1A3D9F86CC07 · 90.000 ₫
+[PASS] msedge-desktop TC59_bao_cao_tren_giao_dien: theo phim: 20 dòng, Tổng 3680 4 400.000 ₫ 0,11%; phạm vi rỗng: Tổng 0 0 0 ₫ 0%
+[PASS] msedge-desktop TC62_trang_quan_tri_tu_choi_sai_vai_tro: thu ngân mở /catalog -> 403, /reports -> 403, /changes -> 403
+[PASS] chrome-mobile390x844 TC53_mua_ve_tren_khung_dien_thoai: tra lịch, chọn ghế, giữ và xác nhận đạt; hoàn vé vừa mua trên trang Hoàn và đổi vé đạt; không tràn ngang ở 390 px trên cả hai trang
+{
+  "measured_at": "2026-12-03 19:29:59",
+  "browsers": {
+    "chrome": "159.0.8154.59",
+    "msedge": "158.0.4370.45"
+  },
+  "playwright": "sync_api, headless",
+  "display_timing": {
+    "sessions": 1,
+    "seats_per_show": 120,
+    "background_load": false,
+    "search": {
+      "n": 20,
+      "mean_ms": 44.3,
+      "p95_ms": 55.0,
+      "max_ms": 58.6,
+      "within_3s_pct": 100.0
+    },
+    "seat_map": {
+      "n": 20,
+      "mean_ms": 41.6,
+      "p95_ms": 54.5,
+      "max_ms": 57.3,
+      "within_3s_pct": 100.0
+    }
+  },
+  "chrome_ui_sync_ms": {
+    "held": 841
+  },
+  "msedge_ui_sync_ms": {
+    "held": 827
+  }
+}

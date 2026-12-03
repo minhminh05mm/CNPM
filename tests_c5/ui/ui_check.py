@@ -21,6 +21,7 @@ import time
 import traceback
 from pathlib import Path
 
+import psutil
 import requests
 from playwright.sync_api import expect, sync_playwright
 
@@ -35,8 +36,27 @@ def free_port():
         return s.getsockname()[1]
 
 
-def start_server():
-    tmp = Path(tempfile.mkdtemp(prefix="c5ui-"))
+def stop_server(proc):
+    try:
+        children = psutil.Process(proc.pid).children(recursive=True)
+    except psutil.NoSuchProcess:
+        children = []
+    for child in reversed(children):
+        try:
+            child.terminate()
+        except psutil.NoSuchProcess:
+            pass
+    _, alive = psutil.wait_procs(children, timeout=3)
+    for child in alive:
+        try:
+            child.kill()
+        except psutil.NoSuchProcess:
+            pass
+    proc.terminate()
+    proc.wait(timeout=10)
+
+
+def start_server(tmp):
     env = dict(os.environ, CINEMA_DB=str(tmp / "ui.db"), CINEMA_DEMO_PASSWORD=PASSWORD,
                FLASK_SECRET_KEY="ui-secret", PYTHONIOENCODING="utf-8")
     subprocess.run([sys.executable, "-m", "scripts.seed_shared_demo"], cwd=REPO, env=env,
@@ -53,6 +73,7 @@ def start_server():
                 return proc, base
         except requests.ConnectionError:
             time.sleep(0.1)
+    stop_server(proc)
     raise RuntimeError("server did not start")
 
 
@@ -384,22 +405,24 @@ def run_operations(browser, channel, base, out, label, extra_seat):
 
 
 def run_display_timing(pw, base, out, samples=20):
-    """Display-level timing: click -> rows / seat buttons rendered, one browser, no background load."""
+    """Time the full list and a 120-seat map in one browser without background load."""
     browser = pw.chromium.launch(channel="chrome", headless=True)
     ctx = browser.new_context(viewport={"width": 1366, "height": 768})
     page = login(ctx, base, "demo_customer")
+    shows = page.request.get(base + "/api/lookup/showtimes").json()["showtimes"]
+    full_room = [index for index, show in enumerate(shows)
+                 if show["room_name"] == "Phòng Chiếu 01"][:2]
+    assert len(full_room) == 2
     search, seatmap = [], []
     for i in range(samples):
-        page.evaluate("document.getElementById('shows').replaceChildren()")
         t = time.perf_counter()
         page.click("#show-all")
-        page.locator("#shows li").first.wait_for()
+        expect(page.locator("#shows li")).to_have_count(len(shows))
         search.append(time.perf_counter() - t)
-        target = page.locator("#shows li").nth(i % 2).get_by_role("button", name="Chọn suất")
-        page.evaluate("show = undefined; document.getElementById('seats').replaceChildren()")
+        target = page.locator("#shows li").nth(full_room[i % 2])
         t = time.perf_counter()
-        target.click()
-        page.locator("#seats button").first.wait_for()
+        target.get_by_role("button", name="Chọn suất").click()
+        expect(page.locator("#seats button")).to_have_count(120)
         seatmap.append(time.perf_counter() - t)
     browser.close()
     return search, seatmap
@@ -448,18 +471,18 @@ def main():
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    server, base = start_server()
     versions, timing = {}, {}
-    try:
-        with sync_playwright() as pw:
-            for channel in args.channels.split(","):
-                versions[channel], sync_ms = run_desktop(pw, channel, base, out)
-                timing[f"{channel}_ui_sync_ms"] = sync_ms
-            run_mobile(pw, base, out)
-            search, seatmap = run_display_timing(pw, base, out)
-    finally:
-        server.terminate()
-        server.wait(timeout=10)
+    with tempfile.TemporaryDirectory(prefix="c5ui-") as tmp:
+        server, base = start_server(Path(tmp))
+        try:
+            with sync_playwright() as pw:
+                for channel in args.channels.split(","):
+                    versions[channel], sync_ms = run_desktop(pw, channel, base, out)
+                    timing[f"{channel}_ui_sync_ms"] = sync_ms
+                run_mobile(pw, base, out)
+                search, seatmap = run_display_timing(pw, base, out)
+        finally:
+            stop_server(server)
 
     def stats(v):
         v = sorted(v)
@@ -469,7 +492,8 @@ def main():
 
     report = dict(measured_at=time.strftime("%Y-%m-%d %H:%M:%S"), browsers=versions,
                   playwright="sync_api, headless", results=RESULTS,
-                  display_timing=dict(search=stats(search), seat_map=stats(seatmap)), **timing)
+                  display_timing=dict(sessions=1, seats_per_show=120, background_load=False,
+                                      search=stats(search), seat_map=stats(seatmap)), **timing)
     (out / "ui_results.json").write_text(json.dumps(report, ensure_ascii=False, indent=2),
                                          encoding="utf-8")
     print(json.dumps({k: v for k, v in report.items() if k != "results"}, ensure_ascii=False, indent=2))
