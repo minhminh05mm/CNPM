@@ -1,3 +1,4 @@
+from datetime import datetime
 from hmac import compare_digest
 from secrets import token_urlsafe
 
@@ -5,9 +6,15 @@ from flask import Blueprint, abort, current_app, redirect, render_template, requ
 from werkzeug.security import check_password_hash
 
 from .database import get_db_connection
+from .demo_films import SHOWCASE_FILMS, VIETNAM_TIME
 
 
 demo_bp = Blueprint("demo", __name__)
+FILM_REFERENCES = {(film.title, film.duration_min): film for film in SHOWCASE_FILMS}
+
+
+def show_date(timestamp):
+    return datetime.fromtimestamp(timestamp / 1000, VIETNAM_TIME).strftime("%d/%m/%Y")
 
 
 def form_token():
@@ -32,9 +39,25 @@ def home():
         actor = None
     role = actor["role"] if actor else ""
     database = get_db_connection()
-    films = database.execute(
-        "SELECT id, title FROM films WHERE is_listed = 1 ORDER BY title"
-    ).fetchall()
+    films = []
+    for row in database.execute(
+        """SELECT f.id, f.title, f.duration_min, MIN(s.start_at) AS first_show,
+                  MAX(s.start_at) AS last_show
+           FROM films f
+           LEFT JOIN showtimes s ON s.film_id = f.id AND s.state = 'PUBLISHED'
+           WHERE f.is_listed = 1
+           GROUP BY f.id
+           ORDER BY first_show IS NULL, first_show, f.title"""
+    ):
+        film = dict(row)
+        reference = FILM_REFERENCES.get((film["title"], film["duration_min"]))
+        if reference:
+            film["premiere"] = reference.premiere.strftime("%d/%m/%Y")
+            film["source"] = reference.source
+        if film["first_show"] is not None:
+            film["first_date"] = show_date(film["first_show"])
+            film["last_date"] = show_date(film["last_show"])
+        films.append(film)
     rooms = []
     managed = []
     if role == "SCHEDULER":

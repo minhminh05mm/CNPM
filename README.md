@@ -17,14 +17,16 @@ python -m venv .venv
 
 Mở [giao diện demo](http://127.0.0.1:5000/) hoặc [điểm kiểm tra trạng thái](http://127.0.0.1:5000/health). Dừng máy chủ bằng Ctrl+C. Có thể đổi cổng bằng CINEMA_PORT trước khi chạy ứng dụng.
 
-Script tạo hai suất đã công bố trong ngày, một phòng 10 ghế, hai phim và năm tài khoản. Tất cả tài khoản mẫu dùng mật khẩu **PSE104-demo-local** trên máy cài. Có thể đặt CINEMA_DEMO_PASSWORD trước khi chạy seed để dùng mật khẩu khác. Mật khẩu được lưu dưới dạng băm.
+Script mặc định tạo 20 phim, 40 suất đã công bố ở nhiều ngày, ba phòng và năm tài khoản. Phòng lớn có 120 ghế. Tên, thời lượng và ngày khởi chiếu tham chiếu có liên kết nguồn trên từng thẻ phim. Khoảng ngày tại rạp demo được lấy từ các suất đã công bố theo giờ Việt Nam.
+
+Tất cả tài khoản mẫu dùng mật khẩu **PSE104-demo-local** trên máy cài. Có thể đặt CINEMA_DEMO_PASSWORD trước khi chạy seed để dùng mật khẩu khác. Mật khẩu được lưu dưới dạng băm. Dùng --minimal với lệnh seed khi cần bộ dữ liệu nhỏ gồm hai suất và một phòng 10 ghế.
 
 | Tài khoản | Thao tác trên giao diện |
 |---|---|
 | demo_customer | Mua vé trực tuyến, xem vé của mình và hoàn/đổi vé đủ điều kiện. |
 | demo_cashier | Bán vé, in mô phỏng lần đầu, tra cứu theo mã vé hoặc mã giao dịch và in lại. |
 | demo_scheduler | Tạo, sửa, công bố hoặc hủy suất theo quyền lập lịch. |
-| demo_manager | Hủy suất đã có vé, xử lý hoàn/đổi theo A-06, xem lịch sử và báo cáo.
+| demo_manager | Hủy suất đã có vé, xử lý hoàn/đổi theo A-06, xem lịch sử và báo cáo. |
 | demo_admin | Quản trị phim, phòng chiếu, sơ đồ ghế và tài khoản. |
 
 SQLite dùng data/cinema.db theo mặc định. Nếu đã có dữ liệu bản cũ, chọn một tệp mới bằng CINEMA_DB rồi chạy lại seed và ứng dụng với cùng đường dẫn. Seed từ chối ghi vào cơ sở dữ liệu đã có dữ liệu nghiệp vụ.
@@ -42,7 +44,7 @@ Cơ sở dữ liệu từ Phuc-integration-demo dùng chung schema v1 và mở t
 ## Luồng trình diễn
 
 1. Tra lịch đã công bố theo phim, ngày hoặc mã suất. Giao diện có thông báo khi thiếu tiêu chí, không tìm thấy suất hoặc không tải được lịch.
-2. Đăng nhập bằng tài khoản khách hoặc thu ngân, chọn từ 1 đến 8 ghế và giữ cả đơn. Hạn chung là 5 phút tại quầy hoặc 10 phút trực tuyến. Nếu một ghế vừa được giữ hoặc đã bán, ứng dụng từ chối giữ và tải lại trạng thái ghế.
+2. Đăng nhập bằng tài khoản khách hoặc thu ngân. Chọn suất để mở sơ đồ có màn chiếu, các hàng ghế, lối đi và chú giải trạng thái. Chọn từ 1 đến 8 ghế rồi giữ cả đơn. Hạn chung là 5 phút tại quầy hoặc 10 phút trực tuyến. Nếu một ghế vừa được giữ hoặc đã bán, ứng dụng từ chối giữ và tải lại trạng thái ghế.
 3. Xác nhận hoặc từ chối thanh toán mô phỏng. Khi mất phản hồi, trạng thái **Cần kiểm tra** hướng người dùng tra lại đơn. Lần gửi lại dùng cùng mã giao dịch nếu chưa nhận kết quả thao tác trước.
 4. Thu ngân xác nhận giao dịch tại quầy và nhận kết quả lệnh in mô phỏng. Có thể bật mô phỏng lỗi in lần đầu, sau đó tra và in lại cùng mã vé. Khoản thu và số vé giữ nguyên.
 5. Quản trị viên lưu phim, phòng và ghế. Người lập lịch công bố suất mới để chụp sơ đồ hiện hành. Quản lý hủy suất đã bán vé để chuyển các vé liên quan sang **Cần hoàn hoặc đổi** theo quy trình FR-03.

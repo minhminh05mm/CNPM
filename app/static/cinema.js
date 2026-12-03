@@ -1,9 +1,14 @@
 "use strict";
 
 const search = el("search");
+const filmPicks = [...document.querySelectorAll(".film-pick")];
 let searchRevision = 0;
 async function loadShows(filters = new URLSearchParams()) {
     const revision = ++searchRevision;
+    const filmId = filters.get("film_id");
+    for (const button of filmPicks) {
+        button.setAttribute("aria-pressed", button.dataset.filmId === filmId);
+    }
     message("search-status", "Đang tải lịch…");
     el("shows").replaceChildren();
     try {
@@ -38,6 +43,7 @@ search.addEventListener("submit", (event) => {
     }
     if (!filters.size) {
         searchRevision++;
+        for (const button of filmPicks) button.setAttribute("aria-pressed", false);
         el("shows").replaceChildren();
         message("search-status", "Chọn phim, ngày chiếu hoặc nhập mã suất để tìm.", "error");
         return;
@@ -48,6 +54,36 @@ el("show-all").addEventListener("click", () => {
     search.reset();
     loadShows();
 });
+
+for (const button of filmPicks) {
+    button.addEventListener("click", () => {
+        search.reset();
+        search.elements.film_id.value = button.dataset.filmId;
+        search.requestSubmit();
+        search.scrollIntoView({ block: "nearest" });
+    });
+}
+
+const strip = el("film-strip");
+if (strip) {
+    const controls = document.querySelector(".film-controls");
+    const arrows = Array.from(controls.querySelectorAll("button"));
+    function updateFilmArrows() {
+        const end = strip.scrollWidth - strip.clientWidth;
+        controls.hidden = end <= 1;
+        arrows[0].disabled = strip.scrollLeft <= 1;
+        arrows[1].disabled = strip.scrollLeft >= end - 1;
+    }
+    for (const arrow of arrows) {
+        arrow.addEventListener("click", () => strip.scrollBy({
+            left: Number(arrow.dataset.filmScroll) * strip.clientWidth,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        }));
+    }
+    strip.addEventListener("scroll", updateFilmArrows, { passive: true });
+    window.addEventListener("resize", updateFilmArrows);
+    updateFilmArrows();
+}
 
 let show;
 let order;
@@ -76,6 +112,89 @@ function updateOrderButtons() {
     updateSelection();
 }
 
+function seatButton(seat) {
+    seatLabels.set(seat.seat_id, seat.seat_label);
+    const button = action(seat.seat_label, () => {
+        if (order || busy) return;
+        if (selected.has(seat.seat_id)) selected.delete(seat.seat_id);
+        else if (selected.size < 8) selected.add(seat.seat_id);
+        else {
+            message("seat-status", "Mỗi đơn giữ tối đa 8 ghế.", "error");
+            return;
+        }
+        button.setAttribute("aria-pressed", selected.has(seat.seat_id));
+        updateSelection();
+    }, "seat");
+    button.dataset.seatId = seat.seat_id;
+    button.dataset.state = seat.state;
+    button.setAttribute("aria-label", seat.seat_label + " · " + labels[seat.state]);
+    button.disabled = seat.state !== "AVAILABLE";
+    button.setAttribute("aria-pressed", selected.has(seat.seat_id));
+    return button;
+}
+
+function renderSeatPlan(seats) {
+    const plane = el("seats");
+    const focusedId = plane.contains(document.activeElement) ? document.activeElement.dataset.seatId : undefined;
+    const rows = new Map();
+    const columns = new Set();
+    const otherSeats = [];
+    for (const seat of seats) {
+        const position = /^([A-Z]+)([1-9]\d?)$/i.exec(seat.seat_label.trim());
+        if (!position) {
+            otherSeats.push(seat);
+            continue;
+        }
+        const label = position[1].toUpperCase();
+        const number = Number(position[2]);
+        if (!rows.has(label)) rows.set(label, new Map());
+        if (rows.get(label).has(number)) {
+            otherSeats.push(seat);
+            continue;
+        }
+        rows.get(label).set(number, seat);
+        columns.add(number);
+    }
+
+    const positions = [...columns].sort((a, b) => a - b);
+    const aisle = positions.length >= 8 ? Math.ceil(positions.length / 2) : positions.length;
+    const back = positions.length > aisle ? " var(--aisle-width) repeat(" + (positions.length - aisle)
+        + ", var(--seat-width))" : "";
+    const grid = document.createDocumentFragment();
+    seatLabels.clear();
+    for (const label of [...rows.keys()].sort((a, b) => a.length - b.length || a.localeCompare(b, "vi"))) {
+        const row = document.createElement("div");
+        row.className = "seat-row";
+        row.style.gridTemplateColumns = "var(--row-label-width) repeat(" + aisle + ", var(--seat-width))" + back;
+        row.setAttribute("role", "group");
+        row.setAttribute("aria-label", "Hàng " + label);
+        const marker = document.createElement("span");
+        marker.className = "seat-row-label";
+        marker.textContent = label;
+        marker.setAttribute("aria-hidden", "true");
+        row.append(marker);
+        for (const [index, position] of positions.entries()) {
+            const seat = rows.get(label).get(position);
+            if (!seat) continue;
+            const button = seatButton(seat);
+            button.style.gridColumn = index + 2 + Number(index >= aisle);
+            row.append(button);
+        }
+        grid.append(row);
+    }
+    if (otherSeats.length) {
+        const other = document.createElement("div");
+        other.className = "seat-other";
+        other.setAttribute("role", "group");
+        other.setAttribute("aria-label", "Ghế theo mã");
+        for (const seat of otherSeats) other.append(seatButton(seat));
+        grid.append(other);
+    }
+    plane.replaceChildren(grid);
+    el("seat-plan").hidden = seats.length === 0;
+    if (focusedId) plane.querySelector('[data-seat-id="' + focusedId + '"]:enabled')?.focus({ preventScroll: true });
+}
+
 async function readSeats(showId) {
     const revision = ++seatRevision;
     try {
@@ -90,28 +209,7 @@ async function readSeats(showId) {
         for (const id of selected) {
             if (!open.has(id)) selected.delete(id);
         }
-        el("seats").replaceChildren();
-        seatLabels.clear();
-        for (const seat of seats) {
-            seatLabels.set(seat.seat_id, seat.seat_label);
-            const button = action(seat.seat_label, () => {
-                if (order || busy) return;
-                if (selected.has(seat.seat_id)) selected.delete(seat.seat_id);
-                else if (selected.size < 8) selected.add(seat.seat_id);
-                else {
-                    message("seat-status", "Mỗi đơn giữ tối đa 8 ghế.", "error");
-                    return;
-                }
-                button.setAttribute("aria-pressed", selected.has(seat.seat_id));
-                updateSelection();
-            }, "seat");
-            const state = document.createElement("span");
-            state.textContent = labels[seat.state];
-            button.append(state);
-            button.disabled = seat.state !== "AVAILABLE";
-            button.setAttribute("aria-pressed", selected.has(seat.seat_id));
-            el("seats").append(button);
-        }
+        renderSeatPlan(seats);
         updateSelection();
     } catch {
         if (show?.show_id === showId && revision === seatRevision) {
@@ -137,11 +235,16 @@ function selectShow(choice) {
     selected.clear();
     seatSignature = "";
     el("seats").replaceChildren();
+    el("seats").scrollLeft = 0;
+    el("seat-plan").hidden = true;
     el("seat-actions").hidden = false;
-    el("selected-show").textContent = choice.film_title + " · " + vietnamTime.format(choice.start_at);
+    el("selected-show").textContent = choice.film_title + " · " + choice.room_name + " · " + vietnamTime.format(choice.start_at);
     message("seat-status", "");
     updateSelection();
     pollSeats(choice.show_id);
+    if (window.matchMedia("(max-width: 900px)").matches) {
+        el("booking-heading").scrollIntoView({ block: "start" });
+    }
 }
 
 function deadline() {

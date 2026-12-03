@@ -1,3 +1,4 @@
+from contextlib import closing
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
@@ -5,6 +6,7 @@ from threading import Event
 import pytest
 
 from app import create_app, write_queue
+from app.demo_films import SHOWCASE_FILMS
 from scripts.seed_shared_demo import seed_demo_data
 from ticket_transaction.ticket_service import TicketService
 
@@ -38,6 +40,39 @@ def test_fresh_demo_has_published_shows_and_working_home(demo):
         assert all(show["state"] == "PUBLISHED" for show in showtimes)
         seats = client.get(f"/api/shows/{showtimes[0]['show_id']}/seats").json["seats"]
         assert len(seats) == 10 and all(seat["state"] == "AVAILABLE" for seat in seats)
+
+
+def test_showcase_dates_and_room_layout_use_published_showtimes(tmp_path):
+    database = tmp_path / "showcase.db"
+    seed_demo_data(database, showcase=True)
+    app = create_app({"TESTING": True, "DATABASE": str(database)})
+    with app.test_client() as client:
+        home = client.get("/").text
+        assert home.count('class="film-card"') == 20
+        assert "Zootopia 2" in home and "108 phút" in home
+        assert "26/11/2025" in home and "Lịch tại rạp demo" in home
+        showtimes = client.get("/api/lookup/showtimes").json["showtimes"]
+        assert len(showtimes) == 40
+        large_room = next(show for show in showtimes if show["room_name"] == "Phòng Chiếu 01")
+        seats = client.get(f"/api/shows/{large_room['show_id']}/seats").json["seats"]
+        assert len(seats) == 120
+        assert {"A1", "A12", "J12"} <= {seat["seat_label"] for seat in seats}
+
+    with closing(sqlite3.connect(database)) as conn:
+        films = dict(conn.execute("SELECT title, duration_min FROM films"))
+        assert films == {film.title: film.duration_min for film in SHOWCASE_FILMS}
+        ranges = conn.execute("""
+            SELECT MIN(start_at), MAX(start_at), COUNT(*)
+            FROM showtimes WHERE state='PUBLISHED' GROUP BY film_id
+        """).fetchall()
+        assert len(ranges) == 20
+        assert all(last - first >= 86_400_000 and count == 2 for first, last, count in ranges)
+        assert len({(first // 86_400_000, last // 86_400_000) for first, last, _count in ranges}) > 1
+        assert not conn.execute("""
+            SELECT a.id FROM showtimes a
+            JOIN showtimes b ON a.room_id=b.room_id AND a.start_at < b.start_at
+            WHERE b.start_at < a.end_at + 900_000
+        """).fetchall()
 
 
 def test_form_login_verifies_credentials_and_reuses_session_for_booking(demo):

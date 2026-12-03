@@ -3,6 +3,34 @@
 {% block scripts %}<script src="{{ url_for('static', filename='cinema.js') }}" defer></script>{% endblock %}
 {% block content %}
 <h1>Lịch chiếu và vé</h1>
+{% if films and role in ('', 'CUSTOMER') %}
+<section class="film-catalog" aria-labelledby="film-catalog-heading">
+  <header class="film-catalog-heading">
+    <h2 id="film-catalog-heading">Phim tại rạp demo</h2>
+    <div class="film-controls" hidden>
+      <button type="button" class="secondary" data-film-scroll="-1" aria-label="Xem phim trước">‹</button>
+      <button type="button" class="secondary" data-film-scroll="1" aria-label="Xem phim tiếp theo">›</button>
+    </div>
+  </header>
+  <ul class="film-strip" id="film-strip">
+    {% for film in films %}
+    <li class="film-card">
+      <h3>{{ film.title }}</h3>
+      <p class="film-duration">{{ film.duration_min }} phút</p>
+      {% if film.premiere %}
+      <p class="film-dates"><a href="{{ film.source }}">Khởi chiếu tham chiếu</a> <span>{{ film.premiere }}</span></p>
+      {% endif %}
+      {% if film.first_date %}
+      <p class="film-dates">Lịch tại rạp demo <span>{{ film.first_date }}{% if film.last_date != film.first_date %} – {{ film.last_date }}{% endif %}</span></p>
+      <button class="secondary film-pick" type="button" data-film-id="{{ film.id }}" aria-pressed="false">Xem suất</button>
+      {% else %}
+      <p class="film-dates">Chưa có suất công bố</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
 <div class="layout{% if channel %} split{% endif %}">
   <section class="card" aria-labelledby="schedule-heading">
     <h2 id="schedule-heading">Lịch chiếu</h2>
@@ -29,7 +57,16 @@
     <h2 id="booking-heading">{{ 'Bán vé tại quầy' if channel == 'COUNTER' else 'Mua vé trực tuyến' }}</h2>
     <p id="selected-show" class="muted">Chọn một suất từ lịch chiếu.</p>
     <p id="seat-status" class="notice" role="status"></p>
-    <div id="seats" class="seat-map" aria-label="Sơ đồ ghế"></div>
+    <div id="seat-plan" class="seat-plan" hidden>
+      <div class="cinema-screen">Màn chiếu</div>
+      <div id="seats" class="seat-map" role="region" tabindex="0" aria-label="Sơ đồ ghế theo hàng"></div>
+      <ul class="seat-legend" aria-label="Chú giải sơ đồ ghế">
+        <li><span class="seat-key" data-state="AVAILABLE" aria-hidden="true"></span>Trống</li>
+        <li><span class="seat-key" data-state="SELECTED" aria-hidden="true"></span>Đang chọn</li>
+        <li><span class="seat-key" data-state="HELD" aria-hidden="true"></span>Đang giữ</li>
+        <li><span class="seat-key" data-state="SOLD" aria-hidden="true"></span>Đã bán</li>
+      </ul>
+    </div>
     <div id="seat-actions" class="actions" hidden>
       <button id="hold" type="button" disabled>Giữ ghế</button>
       <span id="selected-count" class="muted">0 ghế đã chọn</span>
