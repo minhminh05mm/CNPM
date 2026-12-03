@@ -6,11 +6,10 @@ from flask import Blueprint, abort, current_app, redirect, render_template, requ
 from werkzeug.security import check_password_hash
 
 from .database import get_db_connection
-from .demo_films import SHOWCASE_FILMS, VIETNAM_TIME
+from .demo_films import VIETNAM_TIME
 
 
 demo_bp = Blueprint("demo", __name__)
-FILM_REFERENCES = {(film.title, film.duration_min): film for film in SHOWCASE_FILMS}
 
 
 def show_date(timestamp):
@@ -50,10 +49,6 @@ def home():
            ORDER BY first_show IS NULL, first_show, f.title"""
     ):
         film = dict(row)
-        reference = FILM_REFERENCES.get((film["title"], film["duration_min"]))
-        if reference:
-            film["premiere"] = reference.premiere.strftime("%d/%m/%Y")
-            film["source"] = reference.source
         if film["first_show"] is not None:
             film["first_date"] = show_date(film["first_show"])
             film["last_date"] = show_date(film["last_show"])

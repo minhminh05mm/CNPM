@@ -50,7 +50,9 @@ def test_showcase_dates_and_room_layout_use_published_showtimes(tmp_path):
         home = client.get("/").text
         assert home.count('class="film-card"') == 20
         assert "Zootopia 2" in home and "108 phút" in home
-        assert "26/11/2025" in home and "Lịch tại rạp demo" in home
+        assert home.count("Khởi chiếu tại rạp") == 20
+        assert home.count("Suất cuối đã công bố") == 20
+        assert "Khởi chiếu tham chiếu" not in home and "26/11/2025" not in home
         showtimes = client.get("/api/lookup/showtimes").json["showtimes"]
         assert len(showtimes) == 40
         large_room = next(show for show in showtimes if show["room_name"] == "Phòng Chiếu 01")

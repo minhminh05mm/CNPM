@@ -1,4 +1,4 @@
-"""Film references used in the showcase fixture and displayed on movie cards."""
+"""Film references used to seed the showcase fixture."""
 
 from datetime import date, timedelta, timezone
 from typing import NamedTuple

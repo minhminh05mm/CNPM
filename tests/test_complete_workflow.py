@@ -1,10 +1,12 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from datetime import datetime
 
 import pytest
 
 from app import create_app, expiry, write_queue
 from app.database import connect_database
+from app.demo_films import VIETNAM_TIME
 from scripts.seed_shared_demo import seed_demo_data
 
 
@@ -60,6 +62,7 @@ def test_restricted_operations_and_pages(cinema, path):
 def test_catalog_edits_apply_to_new_show_snapshots(cinema):
     admin = client_for(cinema, "ADMIN")
     scheduler = client_for(cinema, "SCHEDULER")
+    visitor = client_for(cinema, None)
     assert admin.get("/catalog").status_code == 200
     assert scheduler.post("/api/catalog/films", json={"title": "Phim mới"}).status_code == 403
     assert admin.put("/api/catalog/rooms/1/seats/1", json={"label": "B7", "is_enabled": False}).status_code == 200
@@ -73,14 +76,20 @@ def test_catalog_edits_apply_to_new_show_snapshots(cinema):
     assert admin.post(f"/api/catalog/rooms/{room_id}/seats", json={"label": "c1", "is_enabled": True}).status_code == 409
     first_show = scheduler.get("/api/shows/1/seats").json["seats"]
     assert next(seat for seat in first_show if seat["seat_id"] == 1)["seat_label"] == "A1"
+    start_at = write_queue.now_ms() + 30_000_000
     draft = scheduler.post("/api/showtimes", json={
-        "film_id": created_film.json["id"], "room_id": 1, "start_at": write_queue.now_ms() + 30_000_000,
+        "film_id": created_film.json["id"], "room_id": 1, "start_at": start_at,
         "price_vnd": 85_000,
     })
     assert draft.status_code == 201, draft.json
     draft_id = draft.json["show_id"]
+    film_card = visitor.get("/").text.split("<h3>Phim thử nghiệm</h3>")[1].split("</li>")[0]
+    assert "Chưa có suất công bố" in film_card
     publish = scheduler.post(f"/api/showtimes/{draft_id}/publish", json={"revision": draft.json["revision"]})
     assert publish.status_code == 200
+    film_card = visitor.get("/").text.split("<h3>Phim thử nghiệm</h3>")[1].split("</li>")[0]
+    screening_date = datetime.fromtimestamp(start_at / 1000, VIETNAM_TIME).strftime("%d/%m/%Y")
+    assert f"Khởi chiếu tại rạp <span>{screening_date}</span>" in film_card
     assert len(scheduler.get(f"/api/shows/{draft_id}/seats").json["seats"]) == 9
     _, database, _ = cinema
     with closing(connect_database(database)) as db:

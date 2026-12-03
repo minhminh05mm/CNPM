@@ -17,7 +17,7 @@ python -m venv .venv
 
 Mở [giao diện demo](http://127.0.0.1:5000/) hoặc [điểm kiểm tra trạng thái](http://127.0.0.1:5000/health). Dừng máy chủ bằng Ctrl+C. Có thể đổi cổng bằng CINEMA_PORT trước khi chạy ứng dụng.
 
-Script mặc định tạo 20 phim, 40 suất đã công bố ở nhiều ngày, ba phòng và năm tài khoản. Phòng lớn có 120 ghế. Tên, thời lượng và ngày khởi chiếu tham chiếu có liên kết nguồn trên từng thẻ phim. Khoảng ngày tại rạp demo được lấy từ các suất đã công bố theo giờ Việt Nam.
+Script mặc định tạo 20 phim, 40 suất đã công bố ở nhiều ngày, ba phòng và năm tài khoản. Phòng lớn có 120 ghế. Trên thẻ phim, ngày khởi chiếu tại rạp là ngày của suất sớm nhất đã công bố, tính theo giờ Việt Nam. Nếu các suất kéo dài qua nhiều ngày, thẻ phim hiển thị thêm ngày của suất cuối đã công bố.
 
 Tất cả tài khoản mẫu dùng mật khẩu **PSE104-demo-local** trên máy cài. Có thể đặt CINEMA_DEMO_PASSWORD trước khi chạy seed để dùng mật khẩu khác. Mật khẩu được lưu dưới dạng băm. Dùng --minimal với lệnh seed khi cần bộ dữ liệu nhỏ gồm hai suất và một phòng 10 ghế.
 

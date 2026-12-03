@@ -17,11 +17,11 @@
     <li class="film-card">
       <h3>{{ film.title }}</h3>
       <p class="film-duration">{{ film.duration_min }} phút</p>
-      {% if film.premiere %}
-      <p class="film-dates"><a href="{{ film.source }}">Khởi chiếu tham chiếu</a> <span>{{ film.premiere }}</span></p>
-      {% endif %}
       {% if film.first_date %}
-      <p class="film-dates">Lịch tại rạp demo <span>{{ film.first_date }}{% if film.last_date != film.first_date %} – {{ film.last_date }}{% endif %}</span></p>
+      <p class="film-dates">Khởi chiếu tại rạp <span>{{ film.first_date }}</span></p>
+      {% if film.last_date != film.first_date %}
+      <p class="film-dates">Suất cuối đã công bố <span>{{ film.last_date }}</span></p>
+      {% endif %}
       <button class="secondary film-pick" type="button" data-film-id="{{ film.id }}" aria-pressed="false">Xem suất</button>
       {% else %}
       <p class="film-dates">Chưa có suất công bố</p>
