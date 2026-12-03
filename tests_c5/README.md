@@ -34,3 +34,5 @@ $env:PYTHONIOENCODING = "utf-8"
 `ui_check.py` và `--report-ui` dùng Chrome và Edge đã cài trên máy (`--channels chrome,msedge`). Đặt biến `C5_INVARIANTS` tới một tệp `.jsonl` để ghi số liệu bất biến của từng ca. `-o junit_family=xunit1` giữ thuộc tính `release_lag_ms` của TC-64 trong JUnit XML.
 
 Kết quả rà soát ngày 03/12/2026 nằm ở `results/retest/` và `results/supplemental/`. Bộ hồi quy có 113 lượt pytest (77 mục 5.2 và 36 của kho mã), 12 unittest và 27 kiểm tra trình duyệt đạt. Hồ sơ nghiệm thu ghi nhận 64/64 ca, 20/20 FR và 9/9 NFR Pass. Nhóm xác nhận kết quả nghiệm thu TC-43, TC-44 và TC-54 ngày 03/12/2026. Nhật ký gốc ghi số liệu, môi trường và cách thực hiện từng lượt đo.
+
+[Minh chứng kiểm thử bổ sung ngày 03/12/2026](results/supplemental/verified_demo_uat_2026-12-03.json) ghi 21 lượt TC-43 do người đóng vai thu ngân trực tiếp thao tác, trung bình 5,9908 giây. TC-54 hoàn tất hai lượt trên Chrome Android thật qua USB. Mỗi lượt phát vé hợp lệ trong CSDL demo và giao diện không tràn ngang. Các cờ `NOT_RUN` trong `supplemental_ui.json` mô tả lượt chạy trước khi thực hiện lần kiểm thử bổ sung này.

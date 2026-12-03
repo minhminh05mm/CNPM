@@ -1,0 +1,203 @@
+{
+  "commit": "10ec8db54b6a8327b888fec9a2ded78edc37193f",
+  "suite": "PSE.G104 Chương 5.2 – kiểm thử bổ sung tại chỗ",
+  "recorded_at": "2026-12-03T22:49:21+07:00",
+  "TC43": {
+    "human_uat": "PASS",
+    "operator_confirmation": "Người yêu cầu xác nhận 21 lượt do người trực tiếp thao tác ở vai trò thu ngân.",
+    "method": "Đo từ lúc bấm Chọn suất đến khi giao diện hiển thị đã xuất lệnh in mô phỏng.",
+    "min_trials": 20,
+    "criterion_mean_s_lt": 45,
+    "trials": 21,
+    "mean_s": 5.9908,
+    "min_s": 2.5377,
+    "max_s": 18.5892,
+    "issued_unique_tickets": 21,
+    "print_command_log_verified": true,
+    "samples": [
+      {
+        "observed_at": "2026-12-03T22:43:27+07:00",
+        "order_code": "ORD-95E9410F77B84D9DBB39D8298F285BB5",
+        "ticket_code": "TKT-A3E2242C94EC43CF81F0DA37D2195EF2",
+        "show_id": 1,
+        "seconds_from_select_to_issue": 8.2252
+      },
+      {
+        "observed_at": "2026-12-03T22:43:51+07:00",
+        "order_code": "ORD-330C0AEFFF884057A1F3015E645295A7",
+        "ticket_code": "TKT-055F15F091B84FCB8A32B7154AF613A7",
+        "show_id": 1,
+        "seconds_from_select_to_issue": 17.5526
+      },
+      {
+        "observed_at": "2026-12-03T22:44:11+07:00",
+        "order_code": "ORD-780569F9E1BF43659094806A0CF72E6C",
+        "ticket_code": "TKT-6CB02B5105F84FB79F07D977B1B7D077",
+        "show_id": 32,
+        "seconds_from_select_to_issue": 18.5892
+      },
+      {
+        "observed_at": "2026-12-03T22:44:28+07:00",
+        "order_code": "ORD-085106E27BCC495CB83428066835AAF2",
+        "ticket_code": "TKT-B1B0BC55DC5B4D8E81D4A869C51CECD5",
+        "show_id": 30,
+        "seconds_from_select_to_issue": 5.6183
+      },
+      {
+        "observed_at": "2026-12-03T22:44:35+07:00",
+        "order_code": "ORD-7CEEB0E64EE24B51B8F93BC44ACF9EE1",
+        "ticket_code": "TKT-9412058B48CE42D983986A367A533598",
+        "show_id": 30,
+        "seconds_from_select_to_issue": 3.9715
+      },
+      {
+        "observed_at": "2026-12-03T22:44:41+07:00",
+        "order_code": "ORD-836E7657A7804A5CAFE2AFA75505A064",
+        "ticket_code": "TKT-A296FE4AC4F94DFC9B9710CEF84F7D39",
+        "show_id": 26,
+        "seconds_from_select_to_issue": 3.0559
+      },
+      {
+        "observed_at": "2026-12-03T22:45:03+07:00",
+        "order_code": "ORD-1A118DC059D24E8B958F131EA39CAB3A",
+        "ticket_code": "TKT-05088C031FF445939946B76201162C42",
+        "show_id": 40,
+        "seconds_from_select_to_issue": 14.1722
+      },
+      {
+        "observed_at": "2026-12-03T22:45:13+07:00",
+        "order_code": "ORD-B4FFB0630C47401FBDC94A7B52158C83",
+        "ticket_code": "TKT-B711947C94834499819403B22AE3F730",
+        "show_id": 38,
+        "seconds_from_select_to_issue": 4.2771
+      },
+      {
+        "observed_at": "2026-12-03T22:45:19+07:00",
+        "order_code": "ORD-9331432687A34E68956B8D4D112BA925",
+        "ticket_code": "TKT-BD5AD63C06CC4A18803ED89A174DD5E0",
+        "show_id": 36,
+        "seconds_from_select_to_issue": 2.7252
+      },
+      {
+        "observed_at": "2026-12-03T22:45:24+07:00",
+        "order_code": "ORD-40497E1A600A41D4B5B930F8EE17C906",
+        "ticket_code": "TKT-FE75E1319B3041DD98EE386A232039CC",
+        "show_id": 36,
+        "seconds_from_select_to_issue": 2.9194
+      },
+      {
+        "observed_at": "2026-12-03T22:45:28+07:00",
+        "order_code": "ORD-AB185F8E3F2949EDB37DFF13DEC863A5",
+        "ticket_code": "TKT-4D55A2974E4948CD914292624AC6D177",
+        "show_id": 28,
+        "seconds_from_select_to_issue": 2.6599
+      },
+      {
+        "observed_at": "2026-12-03T22:45:33+07:00",
+        "order_code": "ORD-7C423730EE434399BC9057B65A9D2629",
+        "ticket_code": "TKT-CDFCC3E911E94B96B11D04A994C95EC7",
+        "show_id": 30,
+        "seconds_from_select_to_issue": 2.9652
+      },
+      {
+        "observed_at": "2026-12-03T22:45:43+07:00",
+        "order_code": "ORD-8EEEA5D29E1E4537A5E24E17975A4E32",
+        "ticket_code": "TKT-6A21567C943844BDA1052541A3FD7A89",
+        "show_id": 6,
+        "seconds_from_select_to_issue": 6.4399
+      },
+      {
+        "observed_at": "2026-12-03T22:45:49+07:00",
+        "order_code": "ORD-E3A476C9019541359FE7F71D4CFCB9BA",
+        "ticket_code": "TKT-C9801311CFB64E65A429A494CB0166A8",
+        "show_id": 22,
+        "seconds_from_select_to_issue": 2.5377
+      },
+      {
+        "observed_at": "2026-12-03T22:45:59+07:00",
+        "order_code": "ORD-FE41F742DFA54D3C96E80EEA6E0928BC",
+        "ticket_code": "TKT-CEF784D7B26A4D76B968B8A6A3CA514A",
+        "show_id": 39,
+        "seconds_from_select_to_issue": 6.9085
+      },
+      {
+        "observed_at": "2026-12-03T22:46:06+07:00",
+        "order_code": "ORD-4F143DAE959E4DF7A45A70BABC1D6835",
+        "ticket_code": "TKT-64CA48D76A4B49D4BC9B27E7371B94A7",
+        "show_id": 24,
+        "seconds_from_select_to_issue": 3.1915
+      },
+      {
+        "observed_at": "2026-12-03T22:46:14+07:00",
+        "order_code": "ORD-D557CEB2E75A4FFDBCA3A909D22F6397",
+        "ticket_code": "TKT-45A196ABDC1641BCA342CFF4182E045D",
+        "show_id": 33,
+        "seconds_from_select_to_issue": 4.053
+      },
+      {
+        "observed_at": "2026-12-03T22:46:23+07:00",
+        "order_code": "ORD-A565D75B96DB424FA5D6A9871BB361CD",
+        "ticket_code": "TKT-CF947240068747F289A6DA4642608691",
+        "show_id": 12,
+        "seconds_from_select_to_issue": 3.8335
+      },
+      {
+        "observed_at": "2026-12-03T22:46:28+07:00",
+        "order_code": "ORD-E7BBE1F165F840098F7A309C2E2B32D5",
+        "ticket_code": "TKT-7AE6D4EA3C8D4FCD8F6D5A437C495334",
+        "show_id": 35,
+        "seconds_from_select_to_issue": 2.8541
+      },
+      {
+        "observed_at": "2026-12-03T22:46:36+07:00",
+        "order_code": "ORD-4589577DEA2C49408DE919D374E40C6D",
+        "ticket_code": "TKT-2291F9086373485DBA1839A6613BB27E",
+        "show_id": 22,
+        "seconds_from_select_to_issue": 6.0846
+      },
+      {
+        "observed_at": "2026-12-03T22:46:43+07:00",
+        "order_code": "ORD-93B3B4368D47436996D07F4BF622AE47",
+        "ticket_code": "TKT-A88413D357F34D69BEDB8950935DFE36",
+        "show_id": 16,
+        "seconds_from_select_to_issue": 3.1726
+      }
+    ]
+  },
+  "TC54": {
+    "physical_device": "PASS",
+    "device_model": "25069PTEBG",
+    "os": "Android 16",
+    "browser": "Chrome/158.0.8127.92",
+    "method": "Điều khiển nút giao diện bằng CDP trên Chrome Android thật qua USB, đối chiếu vé trong CSDL demo",
+    "input": "Tự động bấm nút trang demo qua CDP, trên Chrome chạy trực tiếp trên điện thoại Android.",
+    "evidence": "Hai mã vé được xác minh là hợp lệ trong CSDL demo. Giao diện không tràn ngang.",
+    "screenshot_captured": false,
+    "samples": [
+      {
+        "observed_at": "2026-12-03T22:45:29+07:00",
+        "show_id": 1,
+        "order_code": "ORD-B2813908BAEB4D2EAC17A234CF173366",
+        "ticket_code": "TKT-E905E4CA326E4544898501DF9DF991B2",
+        "viewport": {
+          "width": 394,
+          "height": 734
+        },
+        "fits_viewport": true,
+        "filtered_by_show_id": true
+      },
+      {
+        "observed_at": "2026-12-03T22:46:23+07:00",
+        "show_id": 1,
+        "order_code": "ORD-98B91D5CF6444B61A73A8A8B588DE201",
+        "ticket_code": "TKT-0486D9038FD24B6587CA247E161054CC",
+        "viewport": {
+          "width": 394,
+          "height": 734
+        },
+        "fits_viewport": true,
+        "filtered_by_show_id": true
+      }
+    ]
+  }
+}
